@@ -1,0 +1,421 @@
+version: "1.0"
+stores:
+  # --- Retail Electro & Hogar (Lotes 1 y 2) ---
+  - id: fravega
+    name: Frávega
+    category: retail_electro
+    base_url: https://www.fravega.com
+    search_urls:
+      heladeras: https://www.fravega.com/l/electrodomesticos/heladeras-freezers-y-cavas/heladeras-no-frost/
+      lavasecarropas: https://www.fravega.com/l/electrodomesticos/lavarropas-y-secarropas/lavasecarropas/
+    batch_id: 1
+    supports_cp: true
+    requires_login: false
+    promo_notes: "Cuotas sin interés frecuentes con Galicia, Santander y MODO; descuentos transferencia."
+    enabled: true
+
+  - id: casa_del_audio
+    name: Casa del Audio
+    category: retail_electro
+    base_url: https://www.casadelaudio.com
+    search_urls:
+      heladeras: https://www.casadelaudio.com/electrodomesticos/heladeras-y-freezers/heladeras
+      lavasecarropas: https://www.casadelaudio.com/electrodomesticos/lavado/lavasecarropas
+    batch_id: 1
+    supports_cp: true
+    requires_login: false
+    promo_notes: "Revisa promos vigentes con MODO y descuentos por pago contado/transferencia."
+    enabled: true
+
+  - id: rodo
+    name: Rodó
+    category: retail_electro
+    base_url: https://www.rodo.com.ar
+    search_urls:
+      heladeras: https://www.rodo.com.ar/electrodomesticos/heladeras-y-freezers/heladeras.html
+      lavasecarropas: https://www.rodo.com.ar/electrodomesticos/lavado/lavasecarropas.html
+    batch_id: 1
+    supports_cp: true
+    requires_login: false
+    promo_notes: "Fuerte presencia en CABA; cuotas sin interés con bancos seleccionados y MODO."
+    enabled: true
+
+  - id: oncity
+    name: OnCity
+    category: retail_electro
+    base_url: https://www.oncity.com
+    search_urls:
+      heladeras: https://www.oncity.com/electrodomesticos/heladeras-freezers-y-cavas/heladeras
+      lavasecarropas: https://www.oncity.com/electrodomesticos/lavado/lavasecarropas
+    batch_id: 1
+    supports_cp: true
+    requires_login: false
+    promo_notes: "Ex Musimundo; suele ofrecer 6 a 12 cuotas sin interés y promos bancarias Galicia/Santander."
+    enabled: true
+
+  - id: megatone
+    name: Megatone
+    category: retail_electro
+    base_url: https://www.megatone.net
+    search_urls:
+      heladeras: https://www.megatone.net/listado/heladeras-y-freezers/
+      lavasecarropas: https://www.megatone.net/listado/lavasecarropas/
+    batch_id: 1
+    supports_cp: true
+    requires_login: false
+    promo_notes: "Cuotas sin interés con tarjetas bancarias y reintegros MODO."
+    enabled: true
+
+  - id: cetrogar
+    name: Cetrogar
+    category: retail_electro
+    base_url: https://www.cetrogar.com.ar
+    search_urls:
+      heladeras: https://www.cetrogar.com.ar/electrodomesticos/heladeras-y-freezers/heladeras.html
+      lavasecarropas: https://www.cetrogar.com.ar/electrodomesticos/lavado/lavasecarropas.html
+    batch_id: 2
+    supports_cp: true
+    requires_login: false
+    promo_notes: "Descuentos por transferencia bancaria y cuotas sin interés con bancos."
+    enabled: true
+
+  - id: naldo
+    name: Naldo
+    category: retail_electro
+    base_url: https://www.naldo.com.ar
+    search_urls:
+      heladeras: https://www.naldo.com.ar/electrodomesticos/heladeras-freezers-y-cavas/heladeras
+      lavasecarropas: https://www.naldo.com.ar/electrodomesticos/lavado/lavasecarropas
+    batch_id: 2
+    supports_cp: true
+    requires_login: false
+    promo_notes: "Promociones con MODO, Galicia y Santander según calendario semanal."
+    enabled: true
+
+  - id: pardo
+    name: Pardo
+    category: retail_electro
+    base_url: https://www.pardo.com.ar
+    search_urls:
+      heladeras: https://www.pardo.com.ar/electrodomesticos/heladeras-y-freezers/heladeras
+      lavasecarropas: https://www.pardo.com.ar/electrodomesticos/lavado/lavasecarropas
+    batch_id: 2
+    supports_cp: true
+    requires_login: false
+    promo_notes: "Cuotas sin interés y descuentos contado."
+    enabled: true
+
+  - id: coppel
+    name: Coppel
+    category: retail_electro
+    base_url: https://www.coppel.com.ar
+    search_urls:
+      heladeras: https://www.coppel.com.ar/electrodomesticos/heladeras-y-freezers
+      lavasecarropas: https://www.coppel.com.ar/electrodomesticos/lavado-y-secado
+    batch_id: 2
+    supports_cp: true
+    requires_login: false
+    promo_notes: "Verificar costo de envío CABA y promociones con tarjetas bancarias."
+    enabled: true
+
+  - id: hendel
+    name: Hendel
+    category: retail_electro
+    base_url: https://www.hendel.com
+    search_urls:
+      heladeras: https://www.hendel.com/electrodomesticos/heladeras-y-freezers
+      lavasecarropas: https://www.hendel.com/electrodomesticos/lavado/lavasecarropas
+    batch_id: 2
+    supports_cp: true
+    requires_login: false
+    promo_notes: "Buenos precios contado/transferencia y cuotas sin interés ocasionales."
+    enabled: true
+
+  - id: diggit
+    name: Diggit
+    category: retail_electro
+    base_url: https://www.diggit.com.ar
+    search_urls:
+      heladeras: https://www.diggit.com.ar/electrodomesticos/heladeras-y-freezers
+      lavasecarropas: https://www.diggit.com.ar/electrodomesticos/lavarropas-y-secarropas
+    batch_id: 3
+    supports_cp: true
+    requires_login: false
+    promo_notes: "Promos MODO y cuotas bancarias Galicia/Santander."
+    enabled: true
+
+  - id: start_ar
+    name: Start_
+    category: retail_electro
+    base_url: https://www.start.com.ar
+    search_urls:
+      heladeras: https://www.start.com.ar/electrodomesticos/heladeras
+      lavasecarropas: https://www.start.com.ar/electrodomesticos/lavasecarropas
+    batch_id: 3
+    supports_cp: true
+    requires_login: false
+    promo_notes: "Descuento transferencia y cuotas sin interés con bancos seleccionados."
+    enabled: true
+
+  - id: easy
+    name: Easy
+    category: retail_electro
+    base_url: https://www.easy.com.ar
+    search_urls:
+      heladeras: https://www.easy.com.ar/electrodomesticos/heladeras-y-freezers
+      lavasecarropas: https://www.easy.com.ar/electrodomesticos/lavado/lavasecarropas
+    batch_id: 3
+    supports_cp: true
+    requires_login: false
+    promo_notes: "Grupo Cencosud: chequear descuentos Cencosud, Santander y MODO."
+    enabled: true
+
+  - id: sodimac
+    name: Sodimac
+    category: retail_electro
+    base_url: https://www.sodimac.com.ar
+    search_urls:
+      heladeras: https://www.sodimac.com.ar/sodimac-ar/category/cat10010/heladeras/
+      lavasecarropas: https://www.sodimac.com.ar/sodimac-ar/category/cat10016/lavasecarropas/
+    batch_id: 3
+    supports_cp: true
+    requires_login: false
+    promo_notes: "Promociones con bancos y MODO; confirmar cobertura CABA."
+    enabled: true
+
+  # --- Supermercados (Lotes 3 y 4) ---
+  - id: carrefour
+    name: Carrefour
+    category: supermercados
+    base_url: https://www.carrefour.com.ar
+    search_urls:
+      heladeras: https://www.carrefour.com.ar/electro-y-tecnologia/heladeras-y-freezers/heladeras
+      lavasecarropas: https://www.carrefour.com.ar/electro-y-tecnologia/lavado/lavasecarropas
+    batch_id: 3
+    supports_cp: true
+    requires_login: false
+    promo_notes: "Fuerte en 12 cuotas sin interés y promos MODO/Galicia/Santander."
+    enabled: true
+
+  - id: coto_digital
+    name: Coto Digital
+    category: supermercados
+    base_url: https://www.cotodigital3.com.ar
+    search_urls:
+      heladeras: https://www.cotodigital3.com.ar/sitios/cdigi/browse/electro-heladeras/_/N-1z13z6v
+      lavasecarropas: https://www.cotodigital3.com.ar/sitios/cdigi/browse/electro-lavarropas/_/N-1z13z6u
+    batch_id: 4
+    supports_cp: true
+    requires_login: true
+    promo_notes: "Puede requerir login o CP para ver precios finales/envío; promos MODO y bancos."
+    enabled: true
+
+  - id: jumbo
+    name: Jumbo
+    category: supermercados
+    base_url: https://www.jumbo.com.ar
+    search_urls:
+      heladeras: https://www.jumbo.com.ar/electro/heladeras-y-freezers
+      lavasecarropas: https://www.jumbo.com.ar/electro/lavado
+    batch_id: 4
+    supports_cp: true
+    requires_login: false
+    promo_notes: "Grupo Cencosud: promos MODO, Galicia y Santander."
+    enabled: true
+
+  - id: vea
+    name: Vea
+    category: supermercados
+    base_url: https://www.vea.com.ar
+    search_urls:
+      heladeras: https://www.vea.com.ar/electro/heladeras-y-freezers
+      lavasecarropas: https://www.vea.com.ar/electro/lavado
+    batch_id: 4
+    supports_cp: true
+    requires_login: false
+    promo_notes: "Grupo Cencosud: validar disponibilidad en CABA y promos bancarias."
+    enabled: true
+
+  - id: disco
+    name: Disco
+    category: supermercados
+    base_url: https://www.disco.com.ar
+    search_urls:
+      heladeras: https://www.disco.com.ar/electro/heladeras-y-freezers
+      lavasecarropas: https://www.disco.com.ar/electro/lavado
+    batch_id: 4
+    supports_cp: true
+    requires_login: false
+    promo_notes: "Grupo Cencosud: promos con tarjetas bancarias y MODO."
+    enabled: true
+
+  - id: dia_online
+    name: Día
+    category: supermercados
+    base_url: https://diaonline.supermercadosdia.com.ar
+    search_urls:
+      heladeras: https://diaonline.supermercadosdia.com.ar/electro/heladeras-y-freezers
+      lavasecarropas: https://diaonline.supermercadosdia.com.ar/electro/lavado
+    batch_id: 4
+    supports_cp: true
+    requires_login: false
+    promo_notes: "Catálogo acotado; promos MODO y Mercado Pago."
+    enabled: true
+
+  - id: mas_online
+    name: Más Online
+    category: supermercados
+    base_url: https://www.masonline.com.ar
+    search_urls:
+      heladeras: https://www.masonline.com.ar/electro/heladeras-y-freezers
+      lavasecarropas: https://www.masonline.com.ar/electro/lavado
+    batch_id: 4
+    supports_cp: true
+    requires_login: false
+    promo_notes: "Ex Walmart/Changomás: promos MODO y cuotas bancarias."
+    enabled: true
+
+  # --- Tiendas Oficiales de Marca (Lote 5) ---
+  - id: samsung_shop
+    name: Samsung Shop AR
+    category: tiendas_oficiales
+    base_url: https://shop.samsung.com/ar
+    search_urls:
+      heladeras: https://shop.samsung.com/ar/linea-blanca/heladeras
+      lavasecarropas: https://shop.samsung.com/ar/linea-blanca/lavasecarropas
+    batch_id: 5
+    supports_cp: true
+    requires_login: false
+    promo_notes: "Cuotas sin interés oficiales, Plan Canje y promos Galicia/Santander/MODO."
+    enabled: true
+
+  - id: lg_store
+    name: LG Online Store
+    category: tiendas_oficiales
+    base_url: https://www.lg.com/ar
+    search_urls:
+      heladeras: https://www.lg.com/ar/heladeras
+      lavasecarropas: https://www.lg.com/ar/lavarropas-y-secarropas
+    batch_id: 5
+    supports_cp: true
+    requires_login: false
+    promo_notes: "Precios oficiales directos, cuotas sin interés y reintegros MODO."
+    enabled: true
+
+  - id: whirlpool_store
+    name: Whirlpool Store AR
+    category: tiendas_oficiales
+    base_url: https://www.whirlpool.com.ar
+    search_urls:
+      heladeras: https://www.whirlpool.com.ar/heladeras
+      lavasecarropas: https://www.whirlpool.com.ar/lavarropas-y-secarropas/lavasecarropas
+    batch_id: 5
+    supports_cp: true
+    requires_login: false
+    promo_notes: "Cuotas sin interés y envío gratis frecuente en CABA."
+    enabled: true
+
+  - id: electrolux_store
+    name: Electrolux AR
+    category: tiendas_oficiales
+    base_url: https://www.electrolux.com.ar
+    search_urls:
+      heladeras: https://www.electrolux.com.ar/heladeras
+      lavasecarropas: https://www.electrolux.com.ar/lavado/lavasecarropas
+    batch_id: 5
+    supports_cp: true
+    requires_login: false
+    promo_notes: "Descuentos por transferencia y cuotas sin interés Galicia/Santander."
+    enabled: true
+
+  - id: bgh_store
+    name: BGH Store
+    category: tiendas_oficiales
+    base_url: https://www.bgh.com.ar
+    search_urls:
+      heladeras: https://www.bgh.com.ar/heladeras
+      lavasecarropas: https://www.bgh.com.ar/lavado/lavasecarropas
+    batch_id: 5
+    supports_cp: true
+    requires_login: false
+    promo_notes: "Tienda oficial BGH; cuotas sin interés y promos MODO."
+    enabled: true
+
+  - id: drean_store
+    name: Drean Store
+    category: tiendas_oficiales
+    base_url: https://www.drean.com.ar
+    search_urls:
+      heladeras: https://www.drean.com.ar/heladeras
+      lavasecarropas: https://www.drean.com.ar/lavado/lavasecarropas
+    batch_id: 5
+    supports_cp: true
+    requires_login: false
+    promo_notes: "Tienda oficial Drean; cuotas sin interés y envío a CABA."
+    enabled: true
+
+  # --- Marketplace, Tiendas Bancarias (solo Galicia y Santander) y Agregadores (Lote 6) ---
+  - id: mercado_libre
+    name: Mercado Libre
+    category: marketplace
+    base_url: https://www.mercadolibre.com.ar
+    search_urls:
+      heladeras: https://listado.mercadolibre.com.ar/electrodomesticos/refrigeracion/heladeras/heladera-no-frost-inverter
+      lavasecarropas: https://listado.mercadolibre.com.ar/electrodomesticos/lavado/lavasecarropas-inverter
+    batch_id: 6
+    supports_cp: true
+    requires_login: false
+    promo_notes: "Priorizar tiendas oficiales dentro de ML; promos Mercado Pago y cuotas sin interés."
+    enabled: true
+
+  - id: tienda_galicia
+    name: Tienda Galicia
+    category: tiendas_bancarias
+    base_url: https://www.tiendagalicia.com.ar
+    search_urls:
+      heladeras: https://www.tiendagalicia.com.ar/electrodomesticos/heladeras
+      lavasecarropas: https://www.tiendagalicia.com.ar/electrodomesticos/lavasecarropas
+    batch_id: 6
+    supports_cp: true
+    requires_login: true
+    promo_notes: "Exclusiva Banco Galicia: cuotas sin interés, Éminent y reintegros MODO Galicia."
+    enabled: true
+
+  - id: tienda_santander
+    name: Tienda Santander
+    category: tiendas_bancarias
+    base_url: https://www.santander.com.ar/personas/tienda-santander
+    search_urls:
+      heladeras: https://www.santander.com.ar/personas/tienda-santander
+      lavasecarropas: https://www.santander.com.ar/personas/tienda-santander
+    batch_id: 6
+    supports_cp: true
+    requires_login: true
+    promo_notes: "Exclusiva Banco Santander: cuotas sin interés Select/Black y reintegros MODO Santander."
+    enabled: true
+
+  - id: historial_com_ar
+    name: Historial.com.ar
+    category: agregadores_apoyo
+    base_url: https://historial.com.ar
+    search_urls:
+      heladeras: https://historial.com.ar/?s=heladera+inverter+no+frost
+      lavasecarropas: https://historial.com.ar/?s=lavasecarropas+inverter
+    batch_id: 6
+    supports_cp: false
+    requires_login: false
+    promo_notes: "Agregador de apoyo para descubrir precios bajos y validar evolución histórica."
+    enabled: true
+
+  - id: baratometro
+    name: Baratómetro
+    category: agregadores_apoyo
+    base_url: https://www.baratometro.com.ar
+    search_urls:
+      heladeras: https://www.baratometro.com.ar/buscar?q=heladera+no+frost+inverter
+      lavasecarropas: https://www.baratometro.com.ar/buscar?q=lavasecarropas+inverter
+    batch_id: 6
+    supports_cp: false
+    requires_login: false
+    promo_notes: "Agregador de apoyo para comparar precios históricos en retail argentino."
+    enabled: true

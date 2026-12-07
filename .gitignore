@@ -1,0 +1,5 @@
+data/smoke_test.db
+reports/smoke_test/
+.pytest_cache/
+__pycache__/
+*.pyc

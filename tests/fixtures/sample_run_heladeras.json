@@ -1,0 +1,283 @@
+{
+  "run_id": "20261207-heladeras-demo",
+  "timestamp_iso": "2026-12-07T14:30:00Z",
+  "category": "heladeras",
+  "cp": "1425",
+  "monthly_rate": 0.015,
+  "offers": [
+    {
+      "store_id": "fravega",
+      "store_name": "Frávega",
+      "category": "heladeras",
+      "brand": "Samsung",
+      "model": "RT32K5930SL",
+      "title": "Heladera No Frost Samsung RT32K5930SL/BG 321L Inverter Inox",
+      "url": "https://www.fravega.com/p/heladera-samsung-rt32k5930sl-321l",
+      "capacity_value": 321.0,
+      "capacity_unit": "L",
+      "is_inverter": true,
+      "is_no_frost": true,
+      "in_stock": true,
+      "list_price": 1399999.0,
+      "cash_price": 1150000.0,
+      "installment_plans": [
+        {
+          "installments": 12,
+          "installment_amount": 100000.0,
+          "payment_method": "tarjeta_credito_galicia",
+          "interest_free": true,
+          "promo": {
+            "label": "MODO Galicia 15% reintegro",
+            "percent": 15.0,
+            "cap_ars": 50000.0,
+            "payment_method": "modo_galicia",
+            "conditions": "Tope de reintegro $50.000 por transacción"
+          }
+        },
+        {
+          "installments": 6,
+          "installment_amount": 200000.0,
+          "payment_method": "tarjeta_credito",
+          "interest_free": true
+        }
+      ],
+      "shipping": {
+        "cost_ars": 0.0,
+        "status": "free",
+        "cp": "1425"
+      },
+      "verification_status": "verified"
+    },
+    {
+      "store_id": "cetrogar",
+      "store_name": "Cetrogar",
+      "category": "heladeras",
+      "brand": "Samsung",
+      "model": "RT32K5930SL/BG",
+      "title": "Heladera Samsung Digital Inverter RT32K5930SL No Frost 321 Lts",
+      "url": "https://www.cetrogar.com.ar/heladera-samsung-rt32k5930sl.html",
+      "capacity_value": 321.0,
+      "capacity_unit": "L",
+      "is_inverter": true,
+      "is_no_frost": true,
+      "in_stock": true,
+      "list_price": 1349999.0,
+      "cash_price": 1060000.0,
+      "cash_promo": {
+        "label": "10% Transferencia",
+        "percent": 10.0,
+        "cap_ars": null,
+        "payment_method": "transferencia",
+        "conditions": "Descuento directo por transferencia bancaria"
+      },
+      "installment_plans": [
+        {
+          "installments": 12,
+          "installment_amount": 105000.0,
+          "payment_method": "tarjeta_credito",
+          "interest_free": true
+        }
+      ],
+      "shipping": {
+        "cost_ars": 22000.0,
+        "status": "confirmed",
+        "cp": "1425"
+      },
+      "verification_status": "verified"
+    },
+    {
+      "store_id": "lg_store",
+      "store_name": "LG Online Store",
+      "category": "heladeras",
+      "brand": "LG",
+      "model": "GT32BPP",
+      "title": "Heladera LG GT32BPP 315L Smart Inverter No Frost",
+      "url": "https://www.lg.com/ar/heladeras/lg-gt32bpp",
+      "capacity_value": 315.0,
+      "capacity_unit": "L",
+      "is_inverter": true,
+      "is_no_frost": true,
+      "in_stock": true,
+      "list_price": 1420000.0,
+      "cash_price": 1210000.0,
+      "installment_plans": [
+        {
+          "installments": 12,
+          "installment_amount": 100833.33,
+          "payment_method": "tarjeta_credito_santander",
+          "interest_free": true,
+          "promo": {
+            "label": "MODO Santander 10%",
+            "percent": 10.0,
+            "cap_ars": 45000.0,
+            "payment_method": "modo_santander"
+          }
+        }
+      ],
+      "shipping": {
+        "cost_ars": 0.0,
+        "status": "free",
+        "cp": "1425"
+      },
+      "verification_status": "verified"
+    },
+    {
+      "store_id": "carrefour",
+      "store_name": "Carrefour",
+      "category": "heladeras",
+      "brand": "LG",
+      "model": "GT32BPP-AR",
+      "title": "Heladera No Frost Inverter LG GT32BPP Plateada 315 Litros",
+      "url": "https://www.carrefour.com.ar/heladera-lg-gt32bpp/p",
+      "capacity_value": 315.0,
+      "capacity_unit": "L",
+      "is_inverter": true,
+      "is_no_frost": true,
+      "in_stock": true,
+      "list_price": 1390000.0,
+      "cash_price": 1260000.0,
+      "installment_plans": [
+        {
+          "installments": 12,
+          "installment_amount": 105000.0,
+          "payment_method": "tarjeta_credito",
+          "interest_free": true
+        }
+      ],
+      "shipping": {
+        "cost_ars": 18500.0,
+        "status": "confirmed",
+        "cp": "1425"
+      },
+      "verification_status": "verified"
+    },
+    {
+      "store_id": "oncity",
+      "store_name": "OnCity",
+      "category": "heladeras",
+      "brand": "Electrolux",
+      "model": "IB52S",
+      "title": "Heladera Electrolux IB52S Inverter No Frost 335L",
+      "url": "https://www.oncity.com/heladera-electrolux-ib52s/p",
+      "capacity_value": 335.0,
+      "capacity_unit": "L",
+      "is_inverter": true,
+      "is_no_frost": true,
+      "in_stock": true,
+      "list_price": 1480000.0,
+      "cash_price": 1230000.0,
+      "installment_plans": [
+        {
+          "installments": 9,
+          "installment_amount": 140000.0,
+          "payment_method": "tarjeta_credito",
+          "interest_free": true
+        }
+      ],
+      "shipping": {
+        "cost_ars": 15000.0,
+        "status": "estimated",
+        "cp": "1425"
+      },
+      "verification_status": "verified"
+    },
+    {
+      "store_id": "whirlpool_store",
+      "store_name": "Whirlpool Store AR",
+      "category": "heladeras",
+      "brand": "Whirlpool",
+      "model": "WRM39CK",
+      "title": "Heladera Whirlpool WRM39CK No Frost Xpert Inverter 334L",
+      "url": "https://www.whirlpool.com.ar/heladera-wrm39ck/p",
+      "capacity_value": 334.0,
+      "capacity_unit": "L",
+      "is_inverter": true,
+      "is_no_frost": true,
+      "in_stock": true,
+      "list_price": 1450000.0,
+      "cash_price": 1190000.0,
+      "installment_plans": [
+        {
+          "installments": 6,
+          "installment_amount": 198333.33,
+          "payment_method": "tarjeta_credito",
+          "interest_free": true
+        }
+      ],
+      "shipping": {
+        "cost_ars": 0.0,
+        "status": "free",
+        "cp": "1425"
+      },
+      "verification_status": "verified"
+    },
+    {
+      "store_id": "naldo",
+      "store_name": "Naldo",
+      "category": "heladeras",
+      "brand": "Hisense",
+      "model": "RT418N4DX",
+      "title": "Heladera Hisense RT418N4DX No Frost Inverter 320 Litros",
+      "url": "https://www.naldo.com.ar/heladera-hisense-rt418n4dx/p",
+      "capacity_value": 320.0,
+      "capacity_unit": "L",
+      "is_inverter": true,
+      "is_no_frost": true,
+      "in_stock": true,
+      "list_price": 1120000.0,
+      "cash_price": 980000.0,
+      "installment_plans": [
+        {
+          "installments": 12,
+          "installment_amount": 85000.0,
+          "payment_method": "tarjeta_credito",
+          "interest_free": true
+        }
+      ],
+      "shipping": {
+        "cost_ars": 19000.0,
+        "status": "confirmed",
+        "cp": "1425"
+      },
+      "verification_status": "verified"
+    },
+    {
+      "store_id": "rodo",
+      "store_name": "Rodó",
+      "category": "heladeras",
+      "brand": "Drean",
+      "model": "HDR320F00N",
+      "title": "Heladera Drean HDR320F00N No Frost 314L",
+      "url": "https://www.rodo.com.ar/heladera-drean-hdr320f00n.html",
+      "capacity_value": 314.0,
+      "capacity_unit": "L",
+      "is_inverter": false,
+      "is_no_frost": true,
+      "in_stock": true,
+      "list_price": 940000.0,
+      "cash_price": 860000.0,
+      "installment_plans": [
+        {
+          "installments": 6,
+          "installment_amount": 148000.0,
+          "payment_method": "tarjeta_credito",
+          "interest_free": true
+        }
+      ],
+      "shipping": {
+        "cost_ars": 12000.0,
+        "status": "confirmed",
+        "cp": "1425"
+      },
+      "verification_status": "verified"
+    }
+  ],
+  "manual_review_stores": [
+    {
+      "store_id": "tienda_galicia",
+      "store_name": "Tienda Galicia",
+      "reason": "Requiere inicio de sesión con credenciales Banco Galicia para consultar precios y cuotas.",
+      "url": "https://www.tiendagalicia.com.ar/electrodomesticos/heladeras"
+    }
+  ]
+}

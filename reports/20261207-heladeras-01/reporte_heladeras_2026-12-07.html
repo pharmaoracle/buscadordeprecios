@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reporte de Precios - Heladeras (20261207-heladeras-01)</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --primary: #1e3a5f;
+      --primary-light: #2b5284;
+      --accent: #0f766e;
+      --border: #dce3ec;
+      --text: #1e293b;
+      --muted: #64748b;
+      --success-bg: #dcfce7;
+      --success-text: #166534;
+      --warn-bg: #fef3c7;
+      --warn-text: #92400e;
+      --danger-bg: #fee2e2;
+      --danger-text: #991b1b;
+      --info-bg: #e0f2fe;
+      --info-text: #075985;
+      --radius: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+
+    header.hero {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      color: #ffffff;
+      padding: 24px 28px;
+      border-radius: var(--radius);
+      margin-bottom: 20px;
+      box-shadow: 0 4px 14px rgba(30, 58, 95, 0.16);
+    }
+
+    header.hero h1 {
+      margin: 0 0 8px 0;
+      font-size: 1.6rem;
+      font-weight: 700;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.92rem;
+      opacity: 0.94;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+    }
+
+    .kpi-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .kpi-value {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .kpi-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+    }
+
+    .panel h2 {
+      margin: 0 0 14px 0;
+      font-size: 1.15rem;
+      color: var(--primary);
+    }
+
+    .filters-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      align-items: end;
+    }
+
+    .filter-field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .filter-field input[type="text"],
+    .filter-field select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.9rem;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .filter-checks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding: 8px 0;
+    }
+
+    .check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .toolbar-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .btn-reset {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .btn-reset:hover {
+      background: #e2e8f0;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    thead th {
+      background: var(--primary);
+      color: #ffffff;
+      text-align: left;
+      padding: 10px 10px;
+      font-weight: 600;
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    thead th.sortable {
+      cursor: pointer;
+    }
+
+    thead th.sortable:hover {
+      background: var(--primary-light);
+    }
+
+    thead th .sort-indicator {
+      margin-left: 5px;
+      font-size: 0.75rem;
+      opacity: 0.8;
+    }
+
+    tbody tr {
+      border-bottom: 1px solid var(--border);
+    }
+
+    tbody tr:nth-child(even) {
+      background: var(--surface-alt);
+    }
+
+    tbody tr:hover {
+      background: #eef4ff;
+    }
+
+    tbody td {
+      padding: 9px 10px;
+      vertical-align: top;
+    }
+
+    td.num, th.num {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .badge-preferred {
+      background: var(--success-bg);
+      color: var(--success-text);
+    }
+
+    .badge-other {
+      background: #e2e8f0;
+      color: #334155;
+    }
+
+    .badge-ship-free {
+      background: var(--success-bg);
+      color: var(--success-text);
+    }
+
+    .badge-ship-confirmed {
+      background: var(--info-bg);
+      color: var(--info-text);
+    }
+
+    .badge-ship-estimated,
+    .badge-ship-pending {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+    }
+
+    .badge-alert-minimo_historico {
+      background: var(--success-bg);
+      color: var(--success-text);
+    }
+
+    .badge-alert-en_rango {
+      background: var(--info-bg);
+      color: var(--info-text);
+    }
+
+    .badge-alert-posible_precio_inflado {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+    }
+
+    .badge-alert-sin_historial {
+      background: #e2e8f0;
+      color: #475569;
+    }
+
+    .badge-discarded {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+    }
+
+    a.offer-link {
+      color: #1d4ed8;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    a.offer-link:hover {
+      text-decoration: underline;
+    }
+
+    .sku-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .sub-text {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    details.breakdown {
+      margin-top: 4px;
+    }
+
+    details.breakdown summary {
+      cursor: pointer;
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    details.breakdown ul {
+      margin: 6px 0 0 0;
+      padding-left: 16px;
+      font-size: 0.78rem;
+      color: var(--text);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <h1>Buscador de Precios — HELADERAS</h1>
+      <div class="meta-row">
+        <span><strong>Corrida:</strong> 20261207-heladeras-01</span>
+        <span><strong>Fecha:</strong> 2026-12-07T13:48:00-03:00</span>
+        <span><strong>CP Entrega:</strong> 1425</span>
+        <span><strong>Tasa de descuento mensual:</strong> 1.50%</span>
+      </div>
+    </header>
+
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Ofertas Válidas</div>
+        <div class="kpi-value">27</div>
+        <div class="kpi-sub">de 27 evaluadas (0 descartadas)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Mejor Valor Presente</div>
+        <div class="kpi-value">
+          
+            $767.994
+          
+        </div>
+        <div class="kpi-sub">BGH BRT330I4A en Naldo</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">SKUs Únicos Válidos</div>
+        <div class="kpi-value">10</div>
+        <div class="kpi-sub">27 de marcas preferidas</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Revisión Manual</div>
+        <div class="kpi-value">1</div>
+        <div class="kpi-sub">tiendas con login/bloqueo</div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Filtros interactivos</h2>
+      <div class="filters-grid">
+        <div class="filter-field">
+          <label for="filter-search">Buscar (SKU, título, tienda)</label>
+          <input type="text" id="filter-search" placeholder="Ej. Samsung, RT32, Frávega...">
+        </div>
+        <div class="filter-field">
+          <label for="filter-brand">Marca</label>
+          <select id="filter-brand">
+            <option value="">Todas las marcas</option>
+            
+              <option value="BGH">BGH</option>
+            
+              <option value="Drean">Drean</option>
+            
+              <option value="LG">LG</option>
+            
+              <option value="Samsung">Samsung</option>
+            
+              <option value="Whirlpool">Whirlpool</option>
+            
+          </select>
+        </div>
+        <div class="filter-field">
+          <label for="filter-store">Tienda</label>
+          <select id="filter-store">
+            <option value="">Todas las tiendas</option>
+            
+              <option value="Carrefour">Carrefour</option>
+            
+              <option value="Casa del Audio">Casa del Audio</option>
+            
+              <option value="Cetrogar">Cetrogar</option>
+            
+              <option value="Frávega">Frávega</option>
+            
+              <option value="Megatone">Megatone</option>
+            
+              <option value="Naldo">Naldo</option>
+            
+              <option value="OnCity">OnCity</option>
+            
+              <option value="Rodó">Rodó</option>
+            
+              <option value="Samsung Shop AR">Samsung Shop AR</option>
+            
+          </select>
+        </div>
+        <div class="filter-field">
+          <label for="filter-shipping">Estado de envío</label>
+          <select id="filter-shipping">
+            <option value="">Todos los envíos</option>
+            
+              <option value="confirmed">confirmed</option>
+            
+              <option value="free">free</option>
+            
+              <option value="pending">pending</option>
+            
+          </select>
+        </div>
+      </div>
+      <div class="filter-checks">
+        <label class="check-label">
+          <input type="checkbox" id="filter-preferred">
+          Solo marcas preferidas
+        </label>
+        <label class="check-label">
+          <input type="checkbox" id="filter-include-discarded">
+          Incluir ofertas descartadas
+        </label>
+      </div>
+      <div class="toolbar-meta">
+        <span id="visible-count">Mostrando 0 ofertas</span>
+        <button type="button" class="btn-reset" id="btn-reset">Limpiar filtros</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Ranking por Valor Presente (VP)</h2>
+      <div class="table-wrap">
+        <table id="offers-table">
+          <thead>
+            <tr>
+              <th class="sortable num" data-key="rank" data-type="number">#<span class="sort-indicator"></span></th>
+              <th class="sortable" data-key="canonical_sku" data-type="text">SKU<span class="sort-indicator"></span></th>
+              <th class="sortable" data-key="brand" data-type="text">Marca<span class="sort-indicator"></span></th>
+              <th class="sortable" data-key="title" data-type="text">Publicación<span class="sort-indicator"></span></th>
+              <th class="sortable" data-key="store_name" data-type="text">Tienda<span class="sort-indicator"></span></th>
+              <th class="sortable num" data-key="capacity_value" data-type="number">Cap.<span class="sort-indicator"></span></th>
+              <th class="sortable num" data-key="consumo_kwh" data-type="number">Consumo<span class="sort-indicator"></span></th>
+              <th class="sortable num" data-key="cash_price" data-type="number">Contado<span class="sort-indicator"></span></th>
+              <th class="sortable num" data-key="shipping_cost" data-type="number">Envío<span class="sort-indicator"></span></th>
+              <th class="sortable num" data-key="best_vp" data-type="number">Mejor VP<span class="sort-indicator"></span></th>
+              <th class="sortable" data-key="best_option_label" data-type="text">Mejor Opción<span class="sort-indicator"></span></th>
+              <th class="sortable num" data-key="savings_vs_cash_pct" data-type="number">Ahorro vs Cont.<span class="sort-indicator"></span></th>
+              <th class="sortable" data-key="alert_label" data-type="text">Historial<span class="sort-indicator"></span></th>
+            </tr>
+          </thead>
+          <tbody id="offers-tbody"></tbody>
+        </table>
+      </div>
+      <div id="empty-state" class="empty-state" style="display: none;">
+        No hay ofertas que coincidan con los filtros seleccionados.
+      </div>
+    </section>
+
+    
+    <section class="panel">
+      <h2>Comparativa entre tiendas por SKU</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>SKU Canónico</th>
+              <th>Marca</th>
+              <th class="num">Consumo</th>
+              <th class="num">Ofertas</th>
+              <th>Mejor Tienda</th>
+              <th class="num">Mejor VP</th>
+              <th>Segunda Tienda</th>
+              <th class="num">Segundo VP</th>
+              <th class="num">Brecha ARS</th>
+              <th class="num">Brecha %</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+            <tr>
+              <td><span class="sku-code">BGH BRT330I4A</span></td>
+              <td>
+                BGH
+                
+                  <span class="badge badge-preferred">Preferida</span>
+                
+              </td>
+              <td class="num">
+                234 kWh/año
+                
+                  <div class="sub-text">Clase B</div>
+                
+              </td>
+              <td class="num">4</td>
+              <td><a class="offer-link" href="https://www.naldo.com.ar/338l-brt330i4a-dark-silver-b-inv-n-f-209356/p" target="_blank" rel="noopener noreferrer">Naldo</a></td>
+              <td class="num">$767.994</td>
+              <td>
+                
+                  <a class="offer-link" href="https://www.carrefour.com.ar/heladera_nf_bgh_338l_inv_brt330i4a_dark_inox_787990/p" target="_blank" rel="noopener noreferrer">Carrefour</a>
+                
+              </td>
+              <td class="num">
+                
+                  $916.256
+                
+              </td>
+              <td class="num">
+                
+                  $148.262
+                
+              </td>
+              <td class="num">
+                
+                  19.31%
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td><span class="sku-code">DREAN RZN356PXARX0</span></td>
+              <td>
+                Drean
+                
+                  <span class="badge badge-preferred">Preferida</span>
+                
+              </td>
+              <td class="num">
+                223 kWh/año
+                
+                  <div class="sub-text">Clase B</div>
+                
+              </td>
+              <td class="num">6</td>
+              <td><a class="offer-link" href="https://www.naldo.com.ar/332l-rzn356pxarx0-inox-b-inv-n-f-209373/p" target="_blank" rel="noopener noreferrer">Naldo</a></td>
+              <td class="num">$873.606</td>
+              <td>
+                
+                  <a class="offer-link" href="https://www.carrefour.com.ar/heladera-drean-no-frost-inverter-inox-rzn356pxarx0-gris-1777893/p" target="_blank" rel="noopener noreferrer">Carrefour</a>
+                
+              </td>
+              <td class="num">
+                
+                  $876.846
+                
+              </td>
+              <td class="num">
+                
+                  $3.240
+                
+              </td>
+              <td class="num">
+                
+                  0.37%
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td><span class="sku-code">DREAN RZN356FXARX0</span></td>
+              <td>
+                Drean
+                
+                  <span class="badge badge-preferred">Preferida</span>
+                
+              </td>
+              <td class="num">
+                223 kWh/año
+                
+                  <div class="sub-text">Clase B</div>
+                
+              </td>
+              <td class="num">3</td>
+              <td><a class="offer-link" href="https://www.oncity.com/heladera-no-frost-inverter-drean-332l-rzn356fxarx0-acero-inoxidable-157676/p" target="_blank" rel="noopener noreferrer">OnCity</a></td>
+              <td class="num">$883.999</td>
+              <td>
+                
+                  <a class="offer-link" href="https://www.rodo.com.ar/heladera-c-freezer-332lts-drean-rzn356fxarx0-no-frost-eco-inverter-inox.html" target="_blank" rel="noopener noreferrer">Rodó</a>
+                
+              </td>
+              <td class="num">
+                
+                  $909.000
+                
+              </td>
+              <td class="num">
+                
+                  $25.001
+                
+              </td>
+              <td class="num">
+                
+                  2.83%
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td><span class="sku-code">WHIRLPOOL WRM41MK</span></td>
+              <td>
+                Whirlpool
+                
+                  <span class="badge badge-preferred">Preferida</span>
+                
+              </td>
+              <td class="num">
+                No publicado
+                
+                  <div class="sub-text">Clase C</div>
+                
+              </td>
+              <td class="num">1</td>
+              <td><a class="offer-link" href="https://www.fravega.com/p/heladera-whirlpool-wrm41mk-no-frost-inverter-top-freezer-340-litros-160806/" target="_blank" rel="noopener noreferrer">Frávega</a></td>
+              <td class="num">$908.958</td>
+              <td>
+                
+                  —
+                
+              </td>
+              <td class="num">
+                
+                  —
+                
+              </td>
+              <td class="num">
+                
+                  —
+                
+              </td>
+              <td class="num">
+                
+                  —
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td><span class="sku-code">SAMSUNG RT29K507JS8</span></td>
+              <td>
+                Samsung
+                
+                  <span class="badge badge-preferred">Preferida</span>
+                
+              </td>
+              <td class="num">
+                260 kWh/año
+                
+                  <div class="sub-text">Clase C</div>
+                
+              </td>
+              <td class="num">4</td>
+              <td><a class="offer-link" href="https://www.rodo.com.ar/heladera-c-freezer-299lts-samsung-rt29k507js8-b3-no-frost-inverter-inox.html" target="_blank" rel="noopener noreferrer">Rodó</a></td>
+              <td class="num">$1.023.999</td>
+              <td>
+                
+                  <a class="offer-link" href="https://casadelaudio.com/heladera-no-frost-samsung-rt29k-308lts-inverter.html" target="_blank" rel="noopener noreferrer">Casa del Audio</a>
+                
+              </td>
+              <td class="num">
+                
+                  $1.069.999
+                
+              </td>
+              <td class="num">
+                
+                  $46.000
+                
+              </td>
+              <td class="num">
+                
+                  4.49%
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td><span class="sku-code">SAMSUNG RT32K5070WW</span></td>
+              <td>
+                Samsung
+                
+                  <span class="badge badge-preferred">Preferida</span>
+                
+              </td>
+              <td class="num">
+                260 kWh/año
+                
+                  <div class="sub-text">Clase C</div>
+                
+              </td>
+              <td class="num">4</td>
+              <td><a class="offer-link" href="https://www.fravega.com/p/heladera-samsung-freezer-no-frost-inverter-321-l-blanca-snow-white-22731538/" target="_blank" rel="noopener noreferrer">Frávega</a></td>
+              <td class="num">$1.149.999</td>
+              <td>
+                
+                  <a class="offer-link" href="https://www.oncity.com/heladera-samsung-rt32k5070ww-no-frost-inverter-321-l-white-155322/p" target="_blank" rel="noopener noreferrer">OnCity</a>
+                
+              </td>
+              <td class="num">
+                
+                  $1.160.249
+                
+              </td>
+              <td class="num">
+                
+                  $10.250
+                
+              </td>
+              <td class="num">
+                
+                  0.89%
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td><span class="sku-code">BGH BRC330I1A</span></td>
+              <td>
+                BGH
+                
+                  <span class="badge badge-preferred">Preferida</span>
+                
+              </td>
+              <td class="num">
+                233 kWh/año
+                
+                  <div class="sub-text">Clase A++ (escala anterior)</div>
+                
+              </td>
+              <td class="num">1</td>
+              <td><a class="offer-link" href="https://casadelaudio.com/heladera-no-frost-bgh-brc330i1a-combi-dispenser-312lts-inverter-acero.html" target="_blank" rel="noopener noreferrer">Casa del Audio</a></td>
+              <td class="num">$1.151.893</td>
+              <td>
+                
+                  —
+                
+              </td>
+              <td class="num">
+                
+                  —
+                
+              </td>
+              <td class="num">
+                
+                  —
+                
+              </td>
+              <td class="num">
+                
+                  —
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td><span class="sku-code">SAMSUNG RT32K5930SL</span></td>
+              <td>
+                Samsung
+                
+                  <span class="badge badge-preferred">Preferida</span>
+                
+              </td>
+              <td class="num">
+                260 kWh/año
+                
+                  <div class="sub-text">Clase C</div>
+                
+              </td>
+              <td class="num">2</td>
+              <td><a class="offer-link" href="https://www.megatone.net/producto/heladera-freezer-superior-samsung-no-frost-318-l-rt32k5930sl_MKT0359VFL/" target="_blank" rel="noopener noreferrer">Megatone</a></td>
+              <td class="num">$1.239.365</td>
+              <td>
+                
+                  <a class="offer-link" href="https://shop.samsung.com/ar/heladera-no-frost-inoxidable-318-litros/p?skuId=123614" target="_blank" rel="noopener noreferrer">Samsung Shop AR</a>
+                
+              </td>
+              <td class="num">
+                
+                  $1.363.499
+                
+              </td>
+              <td class="num">
+                
+                  $124.134
+                
+              </td>
+              <td class="num">
+                
+                  10.02%
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td><span class="sku-code">BGH BRT330I1A</span></td>
+              <td>
+                BGH
+                
+                  <span class="badge badge-preferred">Preferida</span>
+                
+              </td>
+              <td class="num">
+                234 kWh/año
+                
+                  <div class="sub-text">Clase B</div>
+                
+              </td>
+              <td class="num">1</td>
+              <td><a class="offer-link" href="https://www.megatone.net/producto/heladera-inverter-no-frost-bgh-338l-brt330i1a_MKT0238BGH/" target="_blank" rel="noopener noreferrer">Megatone</a></td>
+              <td class="num">$1.254.363</td>
+              <td>
+                
+                  —
+                
+              </td>
+              <td class="num">
+                
+                  —
+                
+              </td>
+              <td class="num">
+                
+                  —
+                
+              </td>
+              <td class="num">
+                
+                  —
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td><span class="sku-code">LG VB33BPM</span></td>
+              <td>
+                LG
+                
+                  <span class="badge badge-preferred">Preferida</span>
+                
+              </td>
+              <td class="num">
+                240 kWh/año
+                
+                  <div class="sub-text">Clase B</div>
+                
+              </td>
+              <td class="num">1</td>
+              <td><a class="offer-link" href="https://www.naldo.com.ar/335l-vb33bpm-negra-inv-n-f-208711-1/p" target="_blank" rel="noopener noreferrer">Naldo</a></td>
+              <td class="num">$1.440.494</td>
+              <td>
+                
+                  —
+                
+              </td>
+              <td class="num">
+                
+                  —
+                
+              </td>
+              <td class="num">
+                
+                  —
+                
+              </td>
+              <td class="num">
+                
+                  —
+                
+              </td>
+            </tr>
+            
+          </tbody>
+        </table>
+      </div>
+    </section>
+    
+
+    
+    <section class="panel">
+      <h2>Tiendas para Revisión Manual</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tienda</th>
+              <th>ID</th>
+              <th>Motivo</th>
+              <th>Link</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+            <tr>
+              <td>Mercado Libre</td>
+              <td><code>mercado_libre</code></td>
+              <td>Bloqueo anti-bot / revisión de seguridad con reCAPTCHA (web-risk-verification) al navegar al listado</td>
+              <td>
+                
+                  <a class="offer-link" href="https://listado.mercadolibre.com.ar/heladera-no-frost-inverter-300-litros" target="_blank" rel="noopener noreferrer">Abrir tienda</a>
+                
+              </td>
+            </tr>
+            
+          </tbody>
+        </table>
+      </div>
+    </section>
+    
+  </div>
+
+  <script id="offers-data" type="application/json">[{"alert_label": "sin_historial", "best_option_label": "Contado/Transferencia", "best_vp": 767994.0, "brand": "BGH", "canonical_sku": "BGH BRT330I4A", "capacity_display": "338 L", "capacity_value": 338.0, "cash_price": 722499.0, "cash_vp": 767994.0, "consumo_kwh": 234.0, "consumo_label": "234 kWh/a\u00f1o", "energy_class": "B", "filter_reasons": [], "is_preferred_brand": true, "matches_filters": true, "option_breakdown": [{"cashback_ars": 0.0, "installments": 1, "label": "Contado/Transferencia", "nominal_total": 722499.0, "payment_method": "contado_transferencia", "present_value": 767994.0}, {"cashback_ars": 0.0, "installments": 15, "label": "15 cuotas sin inter\u00e9s - tarjeta_credito", "nominal_total": 850005.0, "payment_method": "tarjeta_credito", "present_value": 801615.9847517185}, {"cashback_ars": 0.0, "installments": 14, "label": "14 cuotas sin inter\u00e9s - tarjeta_credito", "nominal_total": 849996.0, "payment_method": "tarjeta_credito", "present_value": 807053.8644579573}, {"cashback_ars": 0.0, "installments": 12, "label": "12 cuotas sin inter\u00e9s - tarjeta_credito", "nominal_total": 849996.0, "payment_method": "tarjeta_credito", "present_value": 818106.3163255655}], "rank": 1, "savings_vs_cash_pct": 0.0, "shipping_cost": 45495.0, "shipping_status": "confirmed", "store_name": "Naldo", "title": "Heladera BGH 338l Brt330i4a Dark Silver B Inverter N/F", "url": "https://www.naldo.com.ar/338l-brt330i4a-dark-silver-b-inv-n-f-209356/p"}, {"alert_label": "sin_historial", "best_option_label": "Contado/Transferencia", "best_vp": 873606.0, "brand": "Drean", "canonical_sku": "DREAN RZN356PXARX0", "capacity_display": "332 L", "capacity_value": 332.0, "cash_price": 809999.0, "cash_vp": 873606.0, "consumo_kwh": 223.0, "consumo_label": "223 kWh/a\u00f1o", "energy_class": "B", "filter_reasons": [], "is_preferred_brand": true, "matches_filters": true, "option_breakdown": [{"cashback_ars": 0.0, "installments": 1, "label": "Contado/Transferencia", "nominal_total": 809999.0, "payment_method": "contado_transferencia", "present_value": 873606.0}, {"cashback_ars": 0.0, "installments": 6, "label": "6 cuotas sin inter\u00e9s - tarjeta_credito", "nominal_total": 900000.0, "payment_method": "tarjeta_credito", "present_value": 918185.0748212873}], "rank": 2, "savings_vs_cash_pct": 0.0, "shipping_cost": 63607.0, "shipping_status": "confirmed", "store_name": "Naldo", "title": "Heladera Drean 332l Rzn356pxarx0 Inoxidable B Inverter N/F", "url": "https://www.naldo.com.ar/332l-rzn356pxarx0-inox-b-inv-n-f-209373/p"}, {"alert_label": "sin_historial", "best_option_label": "1 cuotas sin inter\u00e9s - tarjeta_credito", "best_vp": 876846.3054187193, "brand": "Drean", "canonical_sku": "DREAN RZN356PXARX0", "capacity_display": "332 L", "capacity_value": 332.0, "cash_price": 889999.0, "cash_vp": 889999.0, "consumo_kwh": 223.0, "consumo_label": "223 kWh/a\u00f1o", "energy_class": "B", "filter_reasons": [], "is_preferred_brand": true, "matches_filters": true, "option_breakdown": [{"cashback_ars": 0.0, "installments": 1, "label": "1 cuotas sin inter\u00e9s - tarjeta_credito", "nominal_total": 889999.0, "payment_method": "tarjeta_credito", "present_value": 876846.3054187193}, {"cashback_ars": 0.0, "installments": 1, "label": "Contado/Transferencia", "nominal_total": 889999.0, "payment_method": "contado_transferencia", "present_value": 889999.0}], "rank": 3, "savings_vs_cash_pct": 1.4778325123152605, "shipping_cost": 0.0, "shipping_status": "pending", "store_name": "Carrefour", "title": "Heladera Drean No Frost Inverter Inox Rzn356pxarx0 Gris", "url": "https://www.carrefour.com.ar/heladera-drean-no-frost-inverter-inox-rzn356pxarx0-gris-1777893/p"}, {"alert_label": "sin_historial", "best_option_label": "Contado/Transferencia (Cup\u00f3n oncity15 (15% OFF 1 pago))", "best_vp": 883999.15, "brand": "Drean", "canonical_sku": "DREAN RZN356FXARX0", "capacity_display": "332 L", "capacity_value": 332.0, "cash_price": 1039999.0, "cash_vp": 883999.15, "consumo_kwh": 223.0, "consumo_label": "223 kWh/a\u00f1o", "energy_class": "B", "filter_reasons": [], "is_preferred_brand": true, "matches_filters": true, "option_breakdown": [{"cashback_ars": 155999.85, "installments": 1, "label": "Contado/Transferencia (Cup\u00f3n oncity15 (15% OFF 1 pago))", "nominal_total": 1039999.0, "payment_method": "transferencia_1_pago", "present_value": 883999.15}, {"cashback_ars": 0.0, "installments": 18, "label": "18 cuotas sin inter\u00e9s - tarjeta_credito_galicia", "nominal_total": 1039998.96, "payment_method": "tarjeta_credito_galicia", "present_value": 905524.8349217866}, {"cashback_ars": 0.0, "installments": 15, "label": "15 cuotas sin inter\u00e9s - tarjeta_credito_galicia", "nominal_total": 1039999.05, "payment_method": "tarjeta_credito_galicia", "present_value": 925129.9766787862}, {"cashback_ars": 0.0, "installments": 12, "label": "12 cuotas sin inter\u00e9s - tarjeta_credito_galicia", "nominal_total": 1039998.96, "payment_method": "tarjeta_credito_galicia", "present_value": 945316.1726205994}], "rank": 4, "savings_vs_cash_pct": 0.0, "shipping_cost": 0.0, "shipping_status": "free", "store_name": "OnCity", "title": "Heladera No Frost Inverter Drean 332L Rzn356fxarx0 Acero Inoxidable", "url": "https://www.oncity.com/heladera-no-frost-inverter-drean-332l-rzn356fxarx0-acero-inoxidable-157676/p"}, {"alert_label": "sin_historial", "best_option_label": "12 cuotas sin inter\u00e9s - tarjeta_credito_galicia", "best_vp": 908957.858289038, "brand": "Whirlpool", "canonical_sku": "WHIRLPOOL WRM41MK", "capacity_display": "340 L", "capacity_value": 340.0, "cash_price": 999999.0, "cash_vp": 999999.0, "consumo_kwh": null, "consumo_label": "No publicado", "energy_class": "C", "filter_reasons": [], "is_preferred_brand": true, "matches_filters": true, "option_breakdown": [{"cashback_ars": 0.0, "installments": 12, "label": "12 cuotas sin inter\u00e9s - tarjeta_credito_galicia", "nominal_total": 999999.0, "payment_method": "tarjeta_credito_galicia", "present_value": 908957.858289038}, {"cashback_ars": 0.0, "installments": 9, "label": "9 cuotas sin inter\u00e9s - tarjeta_credito_galicia", "nominal_total": 999999.0, "payment_method": "tarjeta_credito_galicia", "present_value": 928945.439957215}, {"cashback_ars": 0.0, "installments": 1, "label": "Contado/Transferencia", "nominal_total": 999999.0, "payment_method": "contado_transferencia", "present_value": 999999.0}, {"cashback_ars": 0.0, "installments": 18, "label": "18 cuotas fijas - tarjeta_credito_galicia", "nominal_total": 1179627.48, "payment_method": "tarjeta_credito_galicia", "present_value": 1027099.0839223561}], "rank": 5, "savings_vs_cash_pct": 9.10412327521948, "shipping_cost": 0.0, "shipping_status": "free", "store_name": "Fr\u00e1vega", "title": "Heladera Whirlpool WRM41MK No Frost Inverter Top Freezer 340 Litros", "url": "https://www.fravega.com/p/heladera-whirlpool-wrm41mk-no-frost-inverter-top-freezer-340-litros-160806/"}, {"alert_label": "sin_historial", "best_option_label": "Contado/Transferencia", "best_vp": 909000.0, "brand": "Drean", "canonical_sku": "DREAN RZN356FXARX0", "capacity_display": "332 L", "capacity_value": 332.0, "cash_price": 865000.0, "cash_vp": 909000.0, "consumo_kwh": 223.0, "consumo_label": "223 kWh/a\u00f1o", "energy_class": "B", "filter_reasons": [], "is_preferred_brand": true, "matches_filters": true, "option_breakdown": [{"cashback_ars": 0.0, "installments": 1, "label": "Contado/Transferencia", "nominal_total": 865000.0, "payment_method": "contado_transferencia", "present_value": 909000.0}], "rank": 6, "savings_vs_cash_pct": 0.0, "shipping_cost": 44000.0, "shipping_status": "confirmed", "store_name": "Rod\u00f3", "title": "Heladera C/Freezer 332Lts Drean RZN356FXARX0 No Frost Eco Inverter Inox", "url": "https://www.rodo.com.ar/heladera-c-freezer-332lts-drean-rzn356fxarx0-no-frost-eco-inverter-inox.html"}, {"alert_label": "sin_historial", "best_option_label": "1 cuotas sin inter\u00e9s - tarjeta_credito_galicia", "best_vp": 916256.1576354681, "brand": "BGH", "canonical_sku": "BGH BRT330I4A", "capacity_display": "338 L", "capacity_value": 338.0, "cash_price": 930000.0, "cash_vp": 930000.0, "consumo_kwh": 234.0, "consumo_label": "234 kWh/a\u00f1o", "energy_class": "B", "filter_reasons": [], "is_preferred_brand": true, "matches_filters": true, "option_breakdown": [{"cashback_ars": 0.0, "installments": 1, "label": "1 cuotas sin inter\u00e9s - tarjeta_credito_galicia", "nominal_total": 930000.0, "payment_method": "tarjeta_credito_galicia", "present_value": 916256.1576354681}, {"cashback_ars": 0.0, "installments": 1, "label": "Contado/Transferencia", "nominal_total": 930000.0, "payment_method": "contado_transferencia", "present_value": 930000.0}], "rank": 7, "savings_vs_cash_pct": 1.4778325123152625, "shipping_cost": 0.0, "shipping_status": "pending", "store_name": "Carrefour", "title": "Heladera No Frost BGH 338Lts inverter BRT330I4A dark inox", "url": "https://www.carrefour.com.ar/heladera_nf_bgh_338l_inv_brt330i4a_dark_inox_787990/p"}, {"alert_label": "sin_historial", "best_option_label": "Contado/Transferencia", "best_vp": 939999.0, "brand": "Drean", "canonical_sku": "DREAN RZN356PXARX0", "capacity_display": "332 L", "capacity_value": 332.0, "cash_price": 939999.0, "cash_vp": 939999.0, "consumo_kwh": 223.0, "consumo_label": "223 kWh/a\u00f1o", "energy_class": "B", "filter_reasons": [], "is_preferred_brand": true, "matches_filters": true, "option_breakdown": [{"cashback_ars": 0.0, "installments": 1, "label": "Contado/Transferencia", "nominal_total": 939999.0, "payment_method": "contado_transferencia", "present_value": 939999.0}, {"cashback_ars": 0.0, "installments": 9, "label": "9 cuotas sin inter\u00e9s - tarjeta_credito_galicia", "nominal_total": 1149999.03, "payment_method": "tarjeta_credito_galicia", "present_value": 1068287.4231611437}, {"cashback_ars": 0.0, "installments": 6, "label": "6 cuotas sin inter\u00e9s - tarjeta_credito", "nominal_total": 1149999.0, "payment_method": "tarjeta_credito", "present_value": 1091959.9238515617}, {"cashback_ars": 0.0, "installments": 3, "label": "3 cuotas sin inter\u00e9s - tarjeta_credito", "nominal_total": 1149999.0, "payment_method": "tarjeta_credito", "present_value": 1116342.5225514492}], "rank": 8, "savings_vs_cash_pct": 0.0, "shipping_cost": 0.0, "shipping_status": "pending", "store_name": "Casa del Audio", "title": "Heladera No Frost Drean RZN356PXARX0 356Lts Inverter Acero", "url": "https://casadelaudio.com/heladera-no-frost-drean-rzn356pxarx0-356lts-inverter-acero.html"}, {"alert_label": "sin_historial", "best_option_label": "1 cuotas sin inter\u00e9s - tarjeta_credito", "best_vp": 945811.8226600987, "brand": "Drean", "canonical_sku": "DREAN RZN356PXARX0", "capacity_display": "332 L", "capacity_value": 332.0, "cash_price": 959999.0, "cash_vp": 959999.0, "consumo_kwh": 223.0, "consumo_label": "223 kWh/a\u00f1o", "energy_class": "B", "filter_reasons": [], "is_preferred_brand": true, "matches_filters": true, "option_breakdown": [{"cashback_ars": 0.0, "installments": 1, "label": "1 cuotas sin inter\u00e9s - tarjeta_credito", "nominal_total": 959999.0, "payment_method": "tarjeta_credito", "present_value": 945811.8226600987}, {"cashback_ars": 0.0, "installments": 1, "label": "Contado/Transferencia", "nominal_total": 959999.0, "payment_method": "contado_transferencia", "present_value": 959999.0}, {"cashback_ars": 0.0, "installments": 12, "label": "12 cuotas fijas - tarjeta_credito", "nominal_total": 1137406.7999999998, "payment_method": "tarjeta_credito", "present_value": 1033855.8827872708}], "rank": 9, "savings_vs_cash_pct": 1.4778325123152558, "shipping_cost": 0.0, "shipping_status": "free", "store_name": "Cetrogar", "title": "Heladera No Frost Inverter 356 lt Inox Drean RZN356PXARX0", "url": "https://www.cetrogar.com.ar/heladera-no-frost-inverter-356-l-inox-drean-rzn356pxarx0-7439/p"}, {"alert_label": "sin_historial", "best_option_label": "6 cuotas sin inter\u00e9s - tarjeta_credito_galicia_o_modo", "best_vp": 946678.8025383602, "brand": "Drean", "canonical_sku": "DREAN RZN356FXARX0", "capacity_display": "332 L", "capacity_value": 332.0, "cash_price": 996999.0, "cash_vp": 996999.0, "consumo_kwh": 223.0, "consumo_label": "223 kWh/a\u00f1o", "energy_class": "B", "filter_reasons": [], "is_preferred_brand": true, "matches_filters": true, "option_breakdown": [{"cashback_ars": 0.0, "installments": 6, "label": "6 cuotas sin inter\u00e9s - tarjeta_credito_galicia_o_modo", "nominal_total": 996996.0, "payment_method": "tarjeta_credito_galicia_o_modo", "present_value": 946678.8025383602}, {"cashback_ars": 0.0, "installments": 3, "label": "3 cuotas sin inter\u00e9s - tarjeta_credito_galicia_o_modo", "nominal_total": 996999.0, "payment_method": "tarjeta_credito_galicia_o_modo", "present_value": 967820.3012709336}, {"cashback_ars": 0.0, "installments": 1, "label": "Contado/Transferencia", "nominal_total": 996999.0, "payment_method": "contado_transferencia", "present_value": 996999.0}], "rank": 10, "savings_vs_cash_pct": 5.04716629220689, "shipping_cost": 0.0, "shipping_status": "pending", "store_name": "Megatone", "title": "Heladera Drean No Frost Inverter 356 L Inox Rzn356fxarx0", "url": "https://www.megatone.net/producto/heladera-drean-no-frost-inverter-356-l-inox-rzn356fxarx0_MKT00DLVTT/"}, {"alert_label": "sin_historial", "best_option_label": "Contado/Transferencia", "best_vp": 949999.0, "brand": "Drean", "canonical_sku": "DREAN RZN356PXARX0", "capacity_display": "332 L", "capacity_value": 332.0, "cash_price": 949999.0, "cash_vp": 949999.0, "consumo_kwh": 223.0, "consumo_label": "223 kWh/a\u00f1o", "energy_class": "B", "filter_reasons": [], "is_preferred_brand": true, "matches_filters": true, "option_breakdown": [{"cashback_ars": 0.0, "installments": 1, "label": "Contado/Transferencia", "nominal_total": 949999.0, "payment_method": "contado_transferencia", "present_value": 949999.0}, {"cashback_ars": 0.0, "installments": 6, "label": "6 cuotas fijas - tarjeta_credito_galicia", "nominal_total": 1060239.72, "payment_method": "tarjeta_credito_galicia", "present_value": 1006730.6875185119}, {"cashback_ars": 0.0, "installments": 12, "label": "12 cuotas fijas - tarjeta_credito_galicia", "nominal_total": 1176246.96, "payment_method": "tarjeta_credito_galicia", "present_value": 1069159.9867405784}], "rank": 11, "savings_vs_cash_pct": 0.0, "shipping_cost": 0.0, "shipping_status": "free", "store_name": "Fr\u00e1vega", "title": "Heladera No Frost Inverter 356 L Inox Drean RZN356PXARX0", "url": "https://www.fravega.com/p/heladera-no-frost-inverter-356-l-inox-drean-rzn356pxarx0-990297013/"}, {"alert_label": "sin_historial", "best_option_label": "1 cuotas sin inter\u00e9s - tarjeta_credito", "best_vp": 965516.2561576356, "brand": "BGH", "canonical_sku": "BGH BRT330I4A", "capacity_display": "338 L", "capacity_value": 338.0, "cash_price": 979999.0, "cash_vp": 979999.0, "consumo_kwh": 234.0, "consumo_label": "234 kWh/a\u00f1o", "energy_class": "B", "filter_reasons": [], "is_preferred_brand": true, "matches_filters": true, "option_breakdown": [{"cashback_ars": 0.0, "installments": 1, "label": "1 cuotas sin inter\u00e9s - tarjeta_credito", "nominal_total": 979999.0, "payment_method": "tarjeta_credito", "present_value": 965516.2561576356}, {"cashback_ars": 0.0, "installments": 1, "label": "Contado/Transferencia", "nominal_total": 979999.0, "payment_method": "contado_transferencia", "present_value": 979999.0}, {"cashback_ars": 0.0, "installments": 12, "label": "12 cuotas fijas - tarjeta_credito", "nominal_total": 1161102.72, "payment_method": "tarjeta_credito", "present_value": 1055394.4970192735}], "rank": 12, "savings_vs_cash_pct": 1.477832512315258, "shipping_cost": 0.0, "shipping_status": "free", "store_name": "Cetrogar", "title": "Heladera Top Mount BGH No Frost Inverter 338 lt Dark Inox", "url": "https://www.cetrogar.com.ar/heladera-bgh-top-mount-no-frost-inverter-dark-inox-338l-9652-14576/p"}, {"alert_label": "sin_historial", "best_option_label": "Contado/Transferencia", "best_vp": 985999.0, "brand": "BGH", "canonical_sku": "BGH BRT330I4A", "capacity_display": "338 L", "capacity_value": 338.0, "cash_price": 941999.0, "cash_vp": 985999.0, "consumo_kwh": 234.0, "consumo_label": "234 kWh/a\u00f1o", "energy_class": "B", "filter_reasons": [], "is_preferred_brand": true, "matches_filters": true, "option_breakdown": [{"cashback_ars": 0.0, "installments": 1, "label": "Contado/Transferencia", "nominal_total": 941999.0, "payment_method": "contado_transferencia", "present_value": 985999.0}], "rank": 13, "savings_vs_cash_pct": 0.0, "shipping_cost": 44000.0, "shipping_status": "confirmed", "store_name": "Rod\u00f3", "title": "Heladera C/Freezer BGH BRT330I4A 338Lts No Frost Inverter Dark Silver", "url": "https://www.rodo.com.ar/heladera-c-freezer-bgh-brt330i4a-338lts-no-frost-inverter-dark-silver.html"}, {"alert_label": "sin_historial", "best_option_label": "15 cuotas sin inter\u00e9s - tarjeta_credito", "best_vp": 1005185.7720419505, "brand": "Drean", "canonical_sku": "DREAN RZN356PXARX0", "capacity_display": "332 L", "capacity_value": 332.0, "cash_price": 1129999.0, "cash_vp": 1129999.0, "consumo_kwh": 223.0, "consumo_label": "223 kWh/a\u00f1o", "energy_class": "B", "filter_reasons": [], "is_preferred_brand": true, "matches_filters": true, "option_breakdown": [{"cashback_ars": 0.0, "installments": 15, "label": "15 cuotas sin inter\u00e9s - tarjeta_credito", "nominal_total": 1129995.0, "payment_method": "tarjeta_credito", "present_value": 1005185.7720419505}, {"cashback_ars": 0.0, "installments": 12, "label": "12 cuotas sin inter\u00e9s - tarjeta_credito", "nominal_total": 1130004.0, "payment_method": "tarjeta_credito", "present_value": 1027127.0428250888}, {"cashback_ars": 0.0, "installments": 9, "label": "9 cuotas sin inter\u00e9s - tarjeta_credito", "nominal_total": 1129995.0, "payment_method": "tarjeta_credito", "present_value": 1049704.7521292053}, {"cashback_ars": 0.0, "installments": 1, "label": "Contado/Transferencia", "nominal_total": 1129999.0, "payment_method": "contado_transferencia", "present_value": 1129999.0}], "rank": 14, "savings_vs_cash_pct": 11.045428178082416, "shipping_cost": 0.0, "shipping_status": "free", "store_name": "OnCity", "title": "Heladera No Frost Inverter Drean 332 Rzn356pxarx0 Acero Inoxidable", "url": "https://www.oncity.com/heladera-no-frost-inverter-drean-332-rzn356pxarx0-acero-inoxidable-159193/p"}, {"alert_label": "sin_historial", "best_option_label": "Contado/Transferencia", "best_vp": 1023999.0, "brand": "Samsung", "canonical_sku": "SAMSUNG RT29K507JS8", "capacity_display": "299 L", "capacity_value": 299.0, "cash_price": 979999.0, "cash_vp": 1023999.0, "consumo_kwh": 260.0, "consumo_label": "260 kWh/a\u00f1o", "energy_class": "C", "filter_reasons": [], "is_preferred_brand": true, "matches_filters": true, "option_breakdown": [{"cashback_ars": 0.0, "installments": 1, "label": "Contado/Transferencia", "nominal_total": 979999.0, "payment_method": "contado_transferencia", "present_value": 1023999.0}, {"cashback_ars": 0.0, "installments": 12, "label": "12 cuotas fijas - tarjeta_credito", "nominal_total": 1176390.84, "payment_method": "tarjeta_credito", "present_value": 1113290.7677280102}], "rank": 15, "savings_vs_cash_pct": 0.0, "shipping_cost": 44000.0, "shipping_status": "confirmed", "store_name": "Rod\u00f3", "title": "Heladera C/Freezer 299Lts Samsung RT29K507JS8/B3 No Frost Inverter Inox", "url": "https://www.rodo.com.ar/heladera-c-freezer-299lts-samsung-rt29k507js8-b3-no-frost-inverter-inox.html"}, {"alert_label": "sin_historial", "best_option_label": "Contado/Transferencia", "best_vp": 1069999.0, "brand": "Samsung", "canonical_sku": "SAMSUNG RT29K507JS8", "capacity_display": "299 L", "capacity_value": 299.0, "cash_price": 1069999.0, "cash_vp": 1069999.0, "consumo_kwh": 260.0, "consumo_label": "260 kWh/a\u00f1o", "energy_class": "C", "filter_reasons": [], "is_preferred_brand": true, "matches_filters": true, "option_breakdown": [{"cashback_ars": 0.0, "installments": 1, "label": "Contado/Transferencia", "nominal_total": 1069999.0, "payment_method": "contado_transferencia", "present_value": 1069999.0}, {"cashback_ars": 0.0, "installments": 9, "label": "9 cuotas sin inter\u00e9s - tarjeta_credito_galicia", "nominal_total": 1201998.96, "payment_method": "tarjeta_credito_galicia", "present_value": 1116592.5693178843}, {"cashback_ars": 0.0, "installments": 6, "label": "6 cuotas sin inter\u00e9s - tarjeta_credito", "nominal_total": 1201999.02, "payment_method": "tarjeta_credito", "present_value": 1141335.5649429713}, {"cashback_ars": 0.0, "installments": 3, "label": "3 cuotas sin inter\u00e9s - tarjeta_credito", "nominal_total": 1201998.99, "payment_method": "tarjeta_credito", "present_value": 1166820.6534100415}], "rank": 16, "savings_vs_cash_pct": 0.0, "shipping_cost": 0.0, "shipping_status": "free", "store_name": "Casa del Audio", "title": "Heladera No Frost Samsung RT29K 308Lts Inverter", "url": "https://casadelaudio.com/heladera-no-frost-samsung-rt29k-308lts-inverter.html"}, {"alert_label": "sin_historial", "best_option_label": "15 cuotas sin inter\u00e9s - tarjeta_credito", "best_vp": 1088979.4087028368, "brand": "Samsung", "canonical_sku": "SAMSUNG RT29K507JS8", "capacity_display": "299 L", "capacity_value": 299.0, "cash_price": 1099999.0, "cash_vp": 1210475.5, "consumo_kwh": 260.0, "consumo_label": "260 kWh/a\u00f1o", "energy_class": "C", "filter_reasons": [], "is_preferred_brand": true, "matches_filters": true, "option_breakdown": [{"cashback_ars": 0.0, "installments": 15, "label": "15 cuotas sin inter\u00e9s - tarjeta_credito", "nominal_total": 1099999.05, "payment_method": "tarjeta_credito", "present_value": 1088979.4087028368}, {"cashback_ars": 0.0, "installments": 12, "label": "12 cuotas sin inter\u00e9s - tarjeta_credito", "nominal_total": 1099998.96, "payment_method": "tarjeta_credito", "present_value": 1110330.198655468}, {"cashback_ars": 0.0, "installments": 9, "label": "9 cuotas sin inter\u00e9s - tarjeta_credito", "nominal_total": 1099998.99, "payment_method": "tarjeta_credito", "present_value": 1132316.5675581098}, {"cashback_ars": 0.0, "installments": 6, "label": "6 cuotas sin inter\u00e9s - tarjeta_credito", "nominal_total": 1099999.02, "payment_method": "tarjeta_credito", "present_value": 1154959.883129892}, {"cashback_ars": 0.0, "installments": 1, "label": "Contado/Transferencia", "nominal_total": 1099999.0, "payment_method": "contado_transferencia", "present_value": 1210475.5}], "rank": 17, "savings_vs_cash_pct": 10.037054967007855, "shipping_cost": 110476.5, "shipping_status": "confirmed", "store_name": "Cetrogar", "title": "Heladera Samsung RT29K507JS8 299 L No Frost Inverter plateada", "url": "https://www.cetrogar.com.ar/heladera-no-frost-samsung-rt29k507js8-299lt-plateada-inverter-lb3712-701/p"}, {"alert_label": "sin_historial", "best_option_label": "6 cuotas sin inter\u00e9s - tarjeta_credito_galicia", "best_vp": 1148931.7955063144, "brand": "Samsung", "canonical_sku": "SAMSUNG RT29K507JS8", "capacity_display": "299 L", "capacity_value": 299.0, "cash_price": 1149499.0, "cash_vp": 1149499.0, "consumo_kwh": 260.0, "consumo_label": "260 kWh/a\u00f1o", "energy_class": "C", "filter_reasons": [], "is_preferred_brand": true, "matches_filters": true, "option_breakdown": [{"cashback_ars": 0.0, "installments": 6, "label": "6 cuotas sin inter\u00e9s - tarjeta_credito_galicia", "nominal_total": 1209999.0, "payment_method": "tarjeta_credito_galicia", "present_value": 1148931.7955063144}, {"cashback_ars": 0.0, "installments": 1, "label": "Contado/Transferencia", "nominal_total": 1149499.0, "payment_method": "contado_transferencia", "present_value": 1149499.0}, {"cashback_ars": 0.0, "installments": 3, "label": "3 cuotas sin inter\u00e9s - tarjeta_credito", "nominal_total": 1209999.0, "payment_method": "tarjeta_credito", "present_value": 1174586.5308967496}], "rank": 18, "savings_vs_cash_pct": 0.04934362654387916, "shipping_cost": 0.0, "shipping_status": "free", "store_name": "Samsung Shop AR", "title": "Freezer Superior Heladera Twin Cooling Plus 299L RT29K507JS8/B3", "url": "https://shop.samsung.com/ar/heladera-freezer-superior-twin-cooling-plus-299l/p?skuId=137677"}, {"alert_label": "sin_historial", "best_option_label": "Contado/Transferencia", "best_vp": 1149999.0, "brand": "Samsung", "canonical_sku": "SAMSUNG RT32K5070WW", "capacity_display": "321 L", "capacity_value": 321.0, "cash_price": 1149999.0, "cash_vp": 1149999.0, "consumo_kwh": 260.0, "consumo_label": "260 kWh/a\u00f1o", "energy_class": "C", "filter_reasons": [], "is_preferred_brand": true, "matches_filters": true, "option_breakdown": [{"cashback_ars": 0.0, "installments": 1, "label": "Contado/Transferencia", "nominal_total": 1149999.0, "payment_method": "contado_transferencia", "present_value": 1149999.0}, {"cashback_ars": 0.0, "installments": 6, "label": "6 cuotas fijas - tarjeta_credito_galicia", "nominal_total": 1283448.2999999998, "payment_method": "tarjeta_credito_galicia", "present_value": 1218674.1970518378}, {"cashback_ars": 0.0, "installments": 12, "label": "12 cuotas fijas - tarjeta_credito_galicia", "nominal_total": 1423878.1199999999, "payment_method": "tarjeta_credito_galicia", "present_value": 1294246.5006663224}], "rank": 19, "savings_vs_cash_pct": 0.0, "shipping_cost": 0.0, "shipping_status": "free", "store_name": "Fr\u00e1vega", "title": "Heladera Samsung Freezer No Frost Inverter 321 L Blanca Snow White", "url": "https://www.fravega.com/p/heladera-samsung-freezer-no-frost-inverter-321-l-blanca-snow-white-22731538/"}, {"alert_label": "sin_historial", "best_option_label": "9 cuotas sin inter\u00e9s - tarjeta_credito_galicia", "best_vp": 1151892.5963624662, "brand": "BGH", "canonical_sku": "BGH BRC330I1A", "capacity_display": "312 L", "capacity_value": 312.0, "cash_price": 1239999.0, "cash_vp": 1239999.0, "consumo_kwh": 233.0, "consumo_label": "233 kWh/a\u00f1o", "energy_class": "A++ (escala anterior)", "filter_reasons": [], "is_preferred_brand": true, "matches_filters": true, "option_breakdown": [{"cashback_ars": 0.0, "installments": 9, "label": "9 cuotas sin inter\u00e9s - tarjeta_credito_galicia", "nominal_total": 1239999.03, "payment_method": "tarjeta_credito_galicia", "present_value": 1151892.5963624662}, {"cashback_ars": 0.0, "installments": 6, "label": "6 cuotas sin inter\u00e9s - tarjeta_credito", "nominal_total": 1239999.0, "payment_method": "tarjeta_credito", "present_value": 1177417.7313336905}, {"cashback_ars": 0.0, "installments": 3, "label": "3 cuotas sin inter\u00e9s - tarjeta_credito", "nominal_total": 1239999.0, "payment_method": "tarjeta_credito", "present_value": 1203708.5350693995}, {"cashback_ars": 0.0, "installments": 1, "label": "Contado/Transferencia", "nominal_total": 1239999.0, "payment_method": "contado_transferencia", "present_value": 1239999.0}], "rank": 20, "savings_vs_cash_pct": 7.105360862188903, "shipping_cost": 0.0, "shipping_status": "free", "store_name": "Casa del Audio", "title": "Heladera No Frost BGH BRC330I1A Combi Dispenser 312Lts Inverter Acero", "url": "https://casadelaudio.com/heladera-no-frost-bgh-brc330i1a-combi-dispenser-312lts-inverter-acero.html"}, {"alert_label": "sin_historial", "best_option_label": "Contado/Transferencia", "best_vp": 1160249.14, "brand": "Samsung", "canonical_sku": "SAMSUNG RT32K5070WW", "capacity_display": "321 L", "capacity_value": 321.0, "cash_price": 1160249.14, "cash_vp": 1160249.14, "consumo_kwh": 260.0, "consumo_label": "260 kWh/a\u00f1o", "energy_class": "C", "filter_reasons": [], "is_preferred_brand": true, "matches_filters": true, "option_breakdown": [{"cashback_ars": 0.0, "installments": 1, "label": "Contado/Transferencia", "nominal_total": 1160249.14, "payment_method": "contado_transferencia", "present_value": 1160249.14}, {"cashback_ars": 0.0, "installments": 15, "label": "15 cuotas fijas - tarjeta_credito", "nominal_total": 2147625.0, "payment_method": "tarjeta_credito", "present_value": 1910417.3856358603}, {"cashback_ars": 0.0, "installments": 18, "label": "18 cuotas fijas - tarjeta_credito", "nominal_total": 2369376.0, "payment_method": "tarjeta_credito", "present_value": 2063010.5353832692}], "rank": 21, "savings_vs_cash_pct": 0.0, "shipping_cost": 0.0, "shipping_status": "free", "store_name": "OnCity", "title": "Heladera Samsung RT32K5070WW No Frost Inverter 321 L White", "url": "https://www.oncity.com/heladera-samsung-rt32k5070ww-no-frost-inverter-321-l-white-155322/p"}, {"alert_label": "sin_historial", "best_option_label": "12 cuotas sin inter\u00e9s - tarjeta_credito", "best_vp": 1181645.4884633794, "brand": "Samsung", "canonical_sku": "SAMSUNG RT32K5070WW", "capacity_display": "321 L", "capacity_value": 321.0, "cash_price": 1299999.0, "cash_vp": 1299999.0, "consumo_kwh": 260.0, "consumo_label": "260 kWh/a\u00f1o", "energy_class": "C", "filter_reasons": [], "is_preferred_brand": true, "matches_filters": true, "option_breakdown": [{"cashback_ars": 0.0, "installments": 12, "label": "12 cuotas sin inter\u00e9s - tarjeta_credito", "nominal_total": 1299999.0, "payment_method": "tarjeta_credito", "present_value": 1181645.4884633794}, {"cashback_ars": 0.0, "installments": 1, "label": "Contado/Transferencia", "nominal_total": 1299999.0, "payment_method": "contado_transferencia", "present_value": 1299999.0}], "rank": 22, "savings_vs_cash_pct": 9.104123275219484, "shipping_cost": 0.0, "shipping_status": "pending", "store_name": "Carrefour", "title": "Heladera Samsung Freezer No Frost Inverter 321 L Blanca Snow White", "url": "https://www.carrefour.com.ar/heladera-samsung-freezer-no-frost-inverter-321-l-blanca-snow-white-1772736/p"}, {"alert_label": "sin_historial", "best_option_label": "12 cuotas sin inter\u00e9s - tarjeta_credito", "best_vp": 1239365.2791423823, "brand": "Samsung", "canonical_sku": "SAMSUNG RT32K5930SL", "capacity_display": "318 L", "capacity_value": 318.0, "cash_price": 1363499.0, "cash_vp": 1363499.0, "consumo_kwh": 260.0, "consumo_label": "260 kWh/a\u00f1o", "energy_class": "C", "filter_reasons": [], "is_preferred_brand": true, "matches_filters": true, "option_breakdown": [{"cashback_ars": 0.0, "installments": 12, "label": "12 cuotas sin inter\u00e9s - tarjeta_credito", "nominal_total": 1363500.0, "payment_method": "tarjeta_credito", "present_value": 1239365.2791423823}, {"cashback_ars": 0.0, "installments": 1, "label": "Contado/Transferencia", "nominal_total": 1363499.0, "payment_method": "contado_transferencia", "present_value": 1363499.0}, {"cashback_ars": 0.0, "installments": 6, "label": "6 cuotas fijas - tarjeta_credito", "nominal_total": 1568022.0, "payment_method": "tarjeta_credito", "present_value": 1488885.8022638052}], "rank": 23, "savings_vs_cash_pct": 9.104056611527964, "shipping_cost": 0.0, "shipping_status": "free", "store_name": "Megatone", "title": "Heladera Freezer Superior Samsung No Frost 318 L Rt32k5930sl", "url": "https://www.megatone.net/producto/heladera-freezer-superior-samsung-no-frost-318-l-rt32k5930sl_MKT0359VFL/"}, {"alert_label": "sin_historial", "best_option_label": "12 cuotas sin inter\u00e9s - tarjeta_credito", "best_vp": 1254363.0988019712, "brand": "BGH", "canonical_sku": "BGH BRT330I1A", "capacity_display": "338 L", "capacity_value": 338.0, "cash_price": 1379999.0, "cash_vp": 1379999.0, "consumo_kwh": 234.0, "consumo_label": "234 kWh/a\u00f1o", "energy_class": "B", "filter_reasons": [], "is_preferred_brand": true, "matches_filters": true, "option_breakdown": [{"cashback_ars": 0.0, "installments": 12, "label": "12 cuotas sin inter\u00e9s - tarjeta_credito", "nominal_total": 1380000.0, "payment_method": "tarjeta_credito", "present_value": 1254363.0988019712}, {"cashback_ars": 0.0, "installments": 1, "label": "Contado/Transferencia", "nominal_total": 1379999.0, "payment_method": "contado_transferencia", "present_value": 1379999.0}], "rank": 24, "savings_vs_cash_pct": 9.104057408594414, "shipping_cost": 0.0, "shipping_status": "free", "store_name": "Megatone", "title": "Heladera Inverter No Frost Bgh 338l Brt330i1a", "url": "https://www.megatone.net/producto/heladera-inverter-no-frost-bgh-338l-brt330i1a_MKT0238BGH/"}, {"alert_label": "sin_historial", "best_option_label": "6 cuotas sin inter\u00e9s - tarjeta_credito_galicia", "best_vp": 1296109.1116238008, "brand": "Samsung", "canonical_sku": "SAMSUNG RT32K5070WW", "capacity_display": "321 L", "capacity_value": 321.0, "cash_price": 1296749.0, "cash_vp": 1296749.0, "consumo_kwh": 260.0, "consumo_label": "260 kWh/a\u00f1o", "energy_class": "C", "filter_reasons": [], "is_preferred_brand": true, "matches_filters": true, "option_breakdown": [{"cashback_ars": 0.0, "installments": 6, "label": "6 cuotas sin inter\u00e9s - tarjeta_credito_galicia", "nominal_total": 1364998.98, "payment_method": "tarjeta_credito_galicia", "present_value": 1296109.1116238008}, {"cashback_ars": 0.0, "installments": 1, "label": "Contado/Transferencia", "nominal_total": 1296749.0, "payment_method": "contado_transferencia", "present_value": 1296749.0}, {"cashback_ars": 0.0, "installments": 3, "label": "3 cuotas sin inter\u00e9s - tarjeta_credito", "nominal_total": 1364999.01, "payment_method": "tarjeta_credito", "present_value": 1325050.228829443}], "rank": 25, "savings_vs_cash_pct": 0.049345584704455124, "shipping_cost": 0.0, "shipping_status": "free", "store_name": "Samsung Shop AR", "title": "Freezer Superior Heladera Twin Cooling Plus 321L RT32K5070WW/B3", "url": "https://shop.samsung.com/ar/heladera-freezer-superior-twin-cooling-plus-320-l/p?skuId=123852"}, {"alert_label": "sin_historial", "best_option_label": "Contado/Transferencia", "best_vp": 1363499.0, "brand": "Samsung", "canonical_sku": "SAMSUNG RT32K5930SL", "capacity_display": "318 L", "capacity_value": 318.0, "cash_price": 1363499.0, "cash_vp": 1363499.0, "consumo_kwh": 260.0, "consumo_label": "260 kWh/a\u00f1o", "energy_class": "C", "filter_reasons": [], "is_preferred_brand": true, "matches_filters": true, "option_breakdown": [{"cashback_ars": 0.0, "installments": 1, "label": "Contado/Transferencia", "nominal_total": 1363499.0, "payment_method": "contado_transferencia", "present_value": 1363499.0}, {"cashback_ars": 0.0, "installments": 6, "label": "6 cuotas sin inter\u00e9s - tarjeta_credito_galicia", "nominal_total": 1514998.98, "payment_method": "tarjeta_credito_galicia", "present_value": 1438538.7907606822}, {"cashback_ars": 0.0, "installments": 3, "label": "3 cuotas sin inter\u00e9s - tarjeta_credito", "nominal_total": 1514999.01, "payment_method": "tarjeta_credito", "present_value": 1470660.2496926938}], "rank": 26, "savings_vs_cash_pct": 0.0, "shipping_cost": 0.0, "shipping_status": "free", "store_name": "Samsung Shop AR", "title": "Freezer Superior Heladera Twin Cooling Plus 318L RT32K5930SL/B3", "url": "https://shop.samsung.com/ar/heladera-no-frost-inoxidable-318-litros/p?skuId=123614"}, {"alert_label": "sin_historial", "best_option_label": "Contado/Transferencia", "best_vp": 1440494.0, "brand": "LG", "canonical_sku": "LG VB33BPM", "capacity_display": "335 L", "capacity_value": 335.0, "cash_price": 1394999.0, "cash_vp": 1440494.0, "consumo_kwh": 240.0, "consumo_label": "240 kWh/a\u00f1o", "energy_class": "B", "filter_reasons": [], "is_preferred_brand": true, "matches_filters": true, "option_breakdown": [{"cashback_ars": 0.0, "installments": 1, "label": "Contado/Transferencia", "nominal_total": 1394999.0, "payment_method": "contado_transferencia", "present_value": 1440494.0}, {"cashback_ars": 0.0, "installments": 6, "label": "6 cuotas sin inter\u00e9s - tarjeta_credito", "nominal_total": 1549998.0, "payment_method": "tarjeta_credito", "present_value": 1517266.4520187175}], "rank": 27, "savings_vs_cash_pct": 0.0, "shipping_cost": 45495.0, "shipping_status": "confirmed", "store_name": "Naldo", "title": "Heladera LG 335 Litros Inverter No Frost Vb33bpm Negra", "url": "https://www.naldo.com.ar/335l-vb33bpm-negra-inv-n-f-208711-1/p"}]</script>
+  <script>
+    (function () {
+      const dataEl = document.getElementById("offers-data");
+      const allOffers = JSON.parse(dataEl.textContent || "[]");
+
+      const searchInput = document.getElementById("filter-search");
+      const brandSelect = document.getElementById("filter-brand");
+      const storeSelect = document.getElementById("filter-store");
+      const shippingSelect = document.getElementById("filter-shipping");
+      const preferredCheckbox = document.getElementById("filter-preferred");
+      const discardedCheckbox = document.getElementById("filter-include-discarded");
+      const resetButton = document.getElementById("btn-reset");
+      const tbody = document.getElementById("offers-tbody");
+      const visibleCount = document.getElementById("visible-count");
+      const emptyState = document.getElementById("empty-state");
+      const sortableHeaders = document.querySelectorAll("#offers-table thead th.sortable");
+
+      let sortKey = "best_vp";
+      let sortDir = "asc";
+
+      function formatARS(value) {
+        if (value === null || value === undefined) return "—";
+        return "$" + Math.round(value).toLocaleString("es-AR");
+      }
+
+      function escapeHtml(text) {
+        if (text === null || text === undefined) return "";
+        return String(text)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function safeHref(url) {
+        if (!url) return "#";
+        try {
+          const parsed = new URL(String(url));
+          if (parsed.protocol === "http:" || parsed.protocol === "https:") {
+            return parsed.href;
+          }
+        } catch (err) {
+          return "#";
+        }
+        return "#";
+      }
+
+      function getFilteredAndSorted() {
+        const query = searchInput.value.trim().toLowerCase();
+        const brand = brandSelect.value;
+        const store = storeSelect.value;
+        const shipping = shippingSelect.value;
+        const onlyPreferred = preferredCheckbox.checked;
+        const includeDiscarded = discardedCheckbox.checked;
+
+        const filtered = allOffers.filter((item) => {
+          if (!includeDiscarded && !item.matches_filters) return false;
+          if (onlyPreferred && !item.is_preferred_brand) return false;
+          if (brand && item.brand !== brand) return false;
+          if (store && item.store_name !== store) return false;
+          if (shipping && item.shipping_status !== shipping) return false;
+          if (query) {
+            const haystack = [
+              item.canonical_sku,
+              item.brand,
+              item.title,
+              item.store_name,
+              item.best_option_label,
+              item.consumo_label,
+              item.energy_class || "",
+            ]
+              .join(" ")
+              .toLowerCase();
+            if (!haystack.includes(query)) return false;
+          }
+          return true;
+        });
+
+        filtered.sort((a, b) => {
+          const valA = a[sortKey];
+          const valB = b[sortKey];
+          const missingA = valA === null || valA === undefined;
+          const missingB = valB === null || valB === undefined;
+          if (missingA && missingB) return 0;
+          if (missingA) return 1;
+          if (missingB) return -1;
+
+          let cmp = 0;
+          if (typeof valA === "number" && typeof valB === "number") {
+            cmp = valA - valB;
+          } else {
+            cmp = String(valA).localeCompare(String(valB), "es");
+          }
+          return sortDir === "asc" ? cmp : -cmp;
+        });
+
+        return filtered;
+      }
+
+      function renderTable() {
+        const rows = getFilteredAndSorted();
+        visibleCount.textContent = "Mostrando " + rows.length + " de " + allOffers.length + " ofertas";
+
+        if (rows.length === 0) {
+          tbody.innerHTML = "";
+          emptyState.style.display = "block";
+          return;
+        }
+        emptyState.style.display = "none";
+
+        const html = rows
+          .map((item) => {
+            const rankLabel = item.rank !== null ? String(item.rank) : "—";
+            const brandBadge = item.is_preferred_brand
+              ? '<span class="badge badge-preferred">Preferida</span>'
+              : '<span class="badge badge-other">Otra</span>';
+            const statusBadge = item.matches_filters
+              ? ""
+              : '<div class="sub-text"><span class="badge badge-discarded">Descartada</span> ' +
+                escapeHtml(item.filter_reasons.join("; ")) +
+                "</div>";
+            const shipClass = "badge-ship-" + escapeHtml(item.shipping_status);
+            const shipText =
+              item.shipping_cost > 0
+                ? formatARS(item.shipping_cost)
+                : item.shipping_status === "free"
+                ? "Gratis"
+                : "$0";
+            const alertClass = "badge-alert-" + escapeHtml(item.alert_label);
+            const alertText = item.alert_label.replace(/_/g, " ");
+            const breakdownItems = (item.option_breakdown || [])
+              .map(
+                (opt) =>
+                  "<li><strong>" +
+                  escapeHtml(opt.label) +
+                  "</strong>: VP " +
+                  formatARS(opt.present_value) +
+                  " (Nominal " +
+                  formatARS(opt.nominal_total) +
+                  (opt.cashback_ars > 0 ? ", Reintegro " + formatARS(opt.cashback_ars) : "") +
+                  ")</li>"
+              )
+              .join("");
+
+            const consumoHtml =
+              escapeHtml(item.consumo_label) +
+              (item.energy_class
+                ? '<div class="sub-text">Clase ' + escapeHtml(item.energy_class) + "</div>"
+                : "");
+
+            return (
+              "<tr>" +
+              '<td class="num"><strong>' + escapeHtml(rankLabel) + "</strong></td>" +
+              '<td><span class="sku-code">' + escapeHtml(item.canonical_sku) + "</span></td>" +
+              "<td>" + escapeHtml(item.brand) + "<br>" + brandBadge + "</td>" +
+              '<td><a class="offer-link" href="' + escapeHtml(safeHref(item.url)) + '" target="_blank" rel="noopener noreferrer">' +
+              escapeHtml(item.title) +
+              "</a>" +
+              statusBadge +
+              '<details class="breakdown"><summary>Ver ' + (item.option_breakdown || []).length + ' opciones de pago</summary><ul>' +
+              breakdownItems +
+              "</ul></details></td>" +
+              "<td>" + escapeHtml(item.store_name) + "</td>" +
+              '<td class="num">' + escapeHtml(item.capacity_display) + "</td>" +
+              '<td class="num">' + consumoHtml + "</td>" +
+              '<td class="num">' + formatARS(item.cash_price) + "</td>" +
+              '<td class="num">' + shipText + '<br><span class="badge ' + shipClass + '">' + escapeHtml(item.shipping_status) + "</span></td>" +
+              '<td class="num"><strong>' + formatARS(item.best_vp) + "</strong></td>" +
+              "<td>" + escapeHtml(item.best_option_label) + "</td>" +
+              '<td class="num">' + item.savings_vs_cash_pct.toFixed(2) + "%</td>" +
+              '<td><span class="badge ' + alertClass + '">' + escapeHtml(alertText) + "</span></td>" +
+              "</tr>"
+            );
+          })
+          .join("");
+
+        tbody.innerHTML = html;
+      }
+
+      function updateSortIndicators() {
+        sortableHeaders.forEach((th) => {
+          const indicator = th.querySelector(".sort-indicator");
+          if (th.dataset.key === sortKey) {
+            indicator.textContent = sortDir === "asc" ? "▲" : "▼";
+          } else {
+            indicator.textContent = "";
+          }
+        });
+      }
+
+      sortableHeaders.forEach((th) => {
+        th.addEventListener("click", () => {
+          const key = th.dataset.key;
+          if (sortKey === key) {
+            sortDir = sortDir === "asc" ? "desc" : "asc";
+          } else {
+            sortKey = key;
+            sortDir = "asc";
+          }
+          updateSortIndicators();
+          renderTable();
+        });
+      });
+
+      [searchInput, brandSelect, storeSelect, shippingSelect, preferredCheckbox, discardedCheckbox].forEach((el) => {
+        el.addEventListener("input", renderTable);
+        el.addEventListener("change", renderTable);
+      });
+
+      resetButton.addEventListener("click", () => {
+        searchInput.value = "";
+        brandSelect.value = "";
+        storeSelect.value = "";
+        shippingSelect.value = "";
+        preferredCheckbox.checked = false;
+        discardedCheckbox.checked = false;
+        sortKey = "best_vp";
+        sortDir = "asc";
+        updateSortIndicators();
+        renderTable();
+      });
+
+      updateSortIndicators();
+      renderTable();
+    })();
+  </script>
+</body>
+</html>

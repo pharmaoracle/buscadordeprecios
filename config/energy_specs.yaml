@@ -1,0 +1,82 @@
+specs:
+  BGH BRC330I1A:
+    energy_class: A++ (escala anterior)
+    kwh_unit: kWh/año
+    kwh_value: 233
+    notes: Combi 312 L Inverter.
+    source: megatone.net
+    status: verified
+    verified_at: '2026-12-07'
+  BGH BRT330I1A:
+    energy_class: B
+    kwh_unit: kWh/año
+    kwh_value: 234
+    notes: Ficha oficial BGH (234 kWh/año, Inverter No Frost 338 L).
+    source: bgh.com.ar
+    status: verified
+    verified_at: '2026-12-07'
+  BGH BRT330I4A:
+    energy_class: B
+    kwh_unit: kWh/año
+    kwh_value: 234
+    notes: Ficha oficial BGH (234 kWh/año, Inverter No Frost 338 L).
+    source: bgh.com.ar
+    status: verified
+    verified_at: '2026-12-07'
+  DREAN RZN356FXARX0:
+    energy_class: B
+    kwh_unit: kWh/año
+    kwh_value: 223
+    notes: Eco Inverter 332 L netos (356 L brutos).
+    source: electrogv.com.ar
+    status: verified
+    verified_at: '2026-12-07'
+  DREAN RZN356PXARX0:
+    energy_class: B
+    kwh_unit: kWh/año
+    kwh_value: 223
+    notes: Eco Inverter 332 L netos (356 L brutos).
+    source: drean.com.ar / electrogv.com.ar
+    status: verified
+    verified_at: '2026-12-07'
+  LG VB33BPM:
+    energy_class: B
+    kwh_unit: kWh/año
+    kwh_value: 240
+    notes: Smart Inverter Bottom Freezer 335 L.
+    source: mercadolibre.com.ar
+    status: verified
+    verified_at: '2026-12-07'
+  SAMSUNG RT29K507JS8:
+    energy_class: C
+    kwh_unit: kWh/año
+    kwh_value: 260
+    notes: Digital Inverter Twin Cooling Plus 299 L.
+    source: samsung.com / flixcar.com
+    status: verified
+    verified_at: '2026-12-07'
+  SAMSUNG RT32K5070WW:
+    energy_class: C
+    kwh_unit: kWh/año
+    kwh_value: 260
+    notes: Digital Inverter 321 L; Clase C escala vigente (ex A+).
+    source: azkar.com.ar / coopehogar.coop
+    status: verified
+    verified_at: '2026-12-07'
+  SAMSUNG RT32K5930SL:
+    energy_class: C
+    kwh_unit: kWh/año
+    kwh_value: 260
+    notes: Digital Inverter Twin Cooling Plus 318 L.
+    source: samsung.com / flixcar.com
+    status: verified
+    verified_at: '2026-12-07'
+  WHIRLPOOL WRM41MK:
+    energy_class: C
+    kwh_unit: kWh/año
+    kwh_value: null
+    notes: Etiqueta Clase C confirmada; valor exacto kWh/año no publicado en fichas online.
+    source: fravega.com / whirlpool.com.ar
+    status: not_published
+    verified_at: '2026-12-07'
+version: '1.0'

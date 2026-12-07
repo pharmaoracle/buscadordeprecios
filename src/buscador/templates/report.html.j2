@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reporte de Precios - {{ run.category | capitalize }} ({{ run.run_id }})</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --primary: #1e3a5f;
+      --primary-light: #2b5284;
+      --accent: #0f766e;
+      --border: #dce3ec;
+      --text: #1e293b;
+      --muted: #64748b;
+      --success-bg: #dcfce7;
+      --success-text: #166534;
+      --warn-bg: #fef3c7;
+      --warn-text: #92400e;
+      --danger-bg: #fee2e2;
+      --danger-text: #991b1b;
+      --info-bg: #e0f2fe;
+      --info-text: #075985;
+      --radius: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+
+    header.hero {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      color: #ffffff;
+      padding: 24px 28px;
+      border-radius: var(--radius);
+      margin-bottom: 20px;
+      box-shadow: 0 4px 14px rgba(30, 58, 95, 0.16);
+    }
+
+    header.hero h1 {
+      margin: 0 0 8px 0;
+      font-size: 1.6rem;
+      font-weight: 700;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.92rem;
+      opacity: 0.94;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+    }
+
+    .kpi-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .kpi-value {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .kpi-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+    }
+
+    .panel h2 {
+      margin: 0 0 14px 0;
+      font-size: 1.15rem;
+      color: var(--primary);
+    }
+
+    .filters-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      align-items: end;
+    }
+
+    .filter-field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .filter-field input[type="text"],
+    .filter-field select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.9rem;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .filter-checks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding: 8px 0;
+    }
+
+    .check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .toolbar-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .btn-reset {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .btn-reset:hover {
+      background: #e2e8f0;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    thead th {
+      background: var(--primary);
+      color: #ffffff;
+      text-align: left;
+      padding: 10px 10px;
+      font-weight: 600;
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    thead th.sortable {
+      cursor: pointer;
+    }
+
+    thead th.sortable:hover {
+      background: var(--primary-light);
+    }
+
+    thead th .sort-indicator {
+      margin-left: 5px;
+      font-size: 0.75rem;
+      opacity: 0.8;
+    }
+
+    tbody tr {
+      border-bottom: 1px solid var(--border);
+    }
+
+    tbody tr:nth-child(even) {
+      background: var(--surface-alt);
+    }
+
+    tbody tr:hover {
+      background: #eef4ff;
+    }
+
+    tbody td {
+      padding: 9px 10px;
+      vertical-align: top;
+    }
+
+    td.num, th.num {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .badge-preferred {
+      background: var(--success-bg);
+      color: var(--success-text);
+    }
+
+    .badge-other {
+      background: #e2e8f0;
+      color: #334155;
+    }
+
+    .badge-ship-free {
+      background: var(--success-bg);
+      color: var(--success-text);
+    }
+
+    .badge-ship-confirmed {
+      background: var(--info-bg);
+      color: var(--info-text);
+    }
+
+    .badge-ship-estimated,
+    .badge-ship-pending {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+    }
+
+    .badge-alert-minimo_historico {
+      background: var(--success-bg);
+      color: var(--success-text);
+    }
+
+    .badge-alert-en_rango {
+      background: var(--info-bg);
+      color: var(--info-text);
+    }
+
+    .badge-alert-posible_precio_inflado {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+    }
+
+    .badge-alert-sin_historial {
+      background: #e2e8f0;
+      color: #475569;
+    }
+
+    .badge-discarded {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+    }
+
+    a.offer-link {
+      color: #1d4ed8;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    a.offer-link:hover {
+      text-decoration: underline;
+    }
+
+    .sku-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .sub-text {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    details.breakdown {
+      margin-top: 4px;
+    }
+
+    details.breakdown summary {
+      cursor: pointer;
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    details.breakdown ul {
+      margin: 6px 0 0 0;
+      padding-left: 16px;
+      font-size: 0.78rem;
+      color: var(--text);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <h1>Buscador de Precios — {{ run.category | upper }}</h1>
+      <div class="meta-row">
+        <span><strong>Corrida:</strong> {{ run.run_id }}</span>
+        <span><strong>Fecha:</strong> {{ run.timestamp_iso }}</span>
+        <span><strong>CP Entrega:</strong> {{ run.cp }}</span>
+        <span><strong>Tasa de descuento mensual:</strong> {{ "%.2f"|format(run.monthly_rate * 100) }}%</span>
+      </div>
+    </header>
+
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Ofertas Válidas</div>
+        <div class="kpi-value">{{ summary.valid_count }}</div>
+        <div class="kpi-sub">de {{ summary.total_count }} evaluadas ({{ summary.discarded_count }} descartadas)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Mejor Valor Presente</div>
+        <div class="kpi-value">
+          {% if summary.lowest_vp is not none %}
+            {{ summary.lowest_vp | format_ars }}
+          {% else %}
+            —
+          {% endif %}
+        </div>
+        <div class="kpi-sub">{{ summary.lowest_vp_label or "Sin ofertas válidas" }}</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">SKUs Únicos Válidos</div>
+        <div class="kpi-value">{{ summary.unique_skus }}</div>
+        <div class="kpi-sub">{{ summary.preferred_count }} de marcas preferidas</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Revisión Manual</div>
+        <div class="kpi-value">{{ manual_reviews | length }}</div>
+        <div class="kpi-sub">tiendas con login/bloqueo</div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Filtros interactivos</h2>
+      <div class="filters-grid">
+        <div class="filter-field">
+          <label for="filter-search">Buscar (SKU, título, tienda)</label>
+          <input type="text" id="filter-search" placeholder="Ej. Samsung, RT32, Frávega...">
+        </div>
+        <div class="filter-field">
+          <label for="filter-brand">Marca</label>
+          <select id="filter-brand">
+            <option value="">Todas las marcas</option>
+            {% for brand in filter_options.brands %}
+              <option value="{{ brand }}">{{ brand }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="filter-field">
+          <label for="filter-store">Tienda</label>
+          <select id="filter-store">
+            <option value="">Todas las tiendas</option>
+            {% for store in filter_options.stores %}
+              <option value="{{ store }}">{{ store }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="filter-field">
+          <label for="filter-shipping">Estado de envío</label>
+          <select id="filter-shipping">
+            <option value="">Todos los envíos</option>
+            {% for status in filter_options.shipping_statuses %}
+              <option value="{{ status }}">{{ status }}</option>
+            {% endfor %}
+          </select>
+        </div>
+      </div>
+      <div class="filter-checks">
+        <label class="check-label">
+          <input type="checkbox" id="filter-preferred">
+          Solo marcas preferidas
+        </label>
+        <label class="check-label">
+          <input type="checkbox" id="filter-include-discarded">
+          Incluir ofertas descartadas
+        </label>
+      </div>
+      <div class="toolbar-meta">
+        <span id="visible-count">Mostrando 0 ofertas</span>
+        <button type="button" class="btn-reset" id="btn-reset">Limpiar filtros</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Ranking por Valor Presente (VP)</h2>
+      <div class="table-wrap">
+        <table id="offers-table">
+          <thead>
+            <tr>
+              <th class="sortable num" data-key="rank" data-type="number">#<span class="sort-indicator"></span></th>
+              <th class="sortable" data-key="canonical_sku" data-type="text">SKU<span class="sort-indicator"></span></th>
+              <th class="sortable" data-key="brand" data-type="text">Marca<span class="sort-indicator"></span></th>
+              <th class="sortable" data-key="title" data-type="text">Publicación<span class="sort-indicator"></span></th>
+              <th class="sortable" data-key="store_name" data-type="text">Tienda<span class="sort-indicator"></span></th>
+              <th class="sortable num" data-key="capacity_value" data-type="number">Cap.<span class="sort-indicator"></span></th>
+              <th class="sortable num" data-key="consumo_kwh" data-type="number">Consumo<span class="sort-indicator"></span></th>
+              <th class="sortable num" data-key="cash_price" data-type="number">Contado<span class="sort-indicator"></span></th>
+              <th class="sortable num" data-key="shipping_cost" data-type="number">Envío<span class="sort-indicator"></span></th>
+              <th class="sortable num" data-key="best_vp" data-type="number">Mejor VP<span class="sort-indicator"></span></th>
+              <th class="sortable" data-key="best_option_label" data-type="text">Mejor Opción<span class="sort-indicator"></span></th>
+              <th class="sortable num" data-key="savings_vs_cash_pct" data-type="number">Ahorro vs Cont.<span class="sort-indicator"></span></th>
+              <th class="sortable" data-key="alert_label" data-type="text">Historial<span class="sort-indicator"></span></th>
+            </tr>
+          </thead>
+          <tbody id="offers-tbody"></tbody>
+        </table>
+      </div>
+      <div id="empty-state" class="empty-state" style="display: none;">
+        No hay ofertas que coincidan con los filtros seleccionados.
+      </div>
+    </section>
+
+    {% if model_comparisons %}
+    <section class="panel">
+      <h2>Comparativa entre tiendas por SKU</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>SKU Canónico</th>
+              <th>Marca</th>
+              <th class="num">Consumo</th>
+              <th class="num">Ofertas</th>
+              <th>Mejor Tienda</th>
+              <th class="num">Mejor VP</th>
+              <th>Segunda Tienda</th>
+              <th class="num">Segundo VP</th>
+              <th class="num">Brecha ARS</th>
+              <th class="num">Brecha %</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for comp in model_comparisons %}
+            <tr>
+              <td><span class="sku-code">{{ comp.canonical_sku }}</span></td>
+              <td>
+                {{ comp.brand }}
+                {% if comp.is_preferred_brand %}
+                  <span class="badge badge-preferred">Preferida</span>
+                {% else %}
+                  <span class="badge badge-other">Otra</span>
+                {% endif %}
+              </td>
+              <td class="num">
+                {{ comp.energy_spec | format_energy_consumption }}
+                {% if comp.energy_spec and comp.energy_spec.energy_class %}
+                  <div class="sub-text">Clase {{ comp.energy_spec.energy_class }}</div>
+                {% endif %}
+              </td>
+              <td class="num">{{ comp.offer_count }}</td>
+              <td><a class="offer-link" href="{{ comp.best_url }}" target="_blank" rel="noopener noreferrer">{{ comp.best_store }}</a></td>
+              <td class="num">{{ comp.best_vp | format_ars }}</td>
+              <td>
+                {% if comp.second_store %}
+                  <a class="offer-link" href="{{ comp.second_url }}" target="_blank" rel="noopener noreferrer">{{ comp.second_store }}</a>
+                {% else %}
+                  —
+                {% endif %}
+              </td>
+              <td class="num">
+                {% if comp.second_vp is not none %}
+                  {{ comp.second_vp | format_ars }}
+                {% else %}
+                  —
+                {% endif %}
+              </td>
+              <td class="num">
+                {% if comp.gap_ars is not none %}
+                  {{ comp.gap_ars | format_ars }}
+                {% else %}
+                  —
+                {% endif %}
+              </td>
+              <td class="num">
+                {% if comp.gap_pct is not none %}
+                  {{ "%.2f"|format(comp.gap_pct) }}%
+                {% else %}
+                  —
+                {% endif %}
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+    {% endif %}
+
+    {% if manual_reviews %}
+    <section class="panel">
+      <h2>Tiendas para Revisión Manual</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tienda</th>
+              <th>ID</th>
+              <th>Motivo</th>
+              <th>Link</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in manual_reviews %}
+            <tr>
+              <td>{{ item.store_name }}</td>
+              <td><code>{{ item.store_id }}</code></td>
+              <td>{{ item.reason }}</td>
+              <td>
+                {% if item.url %}
+                  <a class="offer-link" href="{{ item.url }}" target="_blank" rel="noopener noreferrer">Abrir tienda</a>
+                {% else %}
+                  —
+                {% endif %}
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+    {% endif %}
+  </div>
+
+  <script id="offers-data" type="application/json">{{ offers_json | tojson }}</script>
+  <script>
+    (function () {
+      const dataEl = document.getElementById("offers-data");
+      const allOffers = JSON.parse(dataEl.textContent || "[]");
+
+      const searchInput = document.getElementById("filter-search");
+      const brandSelect = document.getElementById("filter-brand");
+      const storeSelect = document.getElementById("filter-store");
+      const shippingSelect = document.getElementById("filter-shipping");
+      const preferredCheckbox = document.getElementById("filter-preferred");
+      const discardedCheckbox = document.getElementById("filter-include-discarded");
+      const resetButton = document.getElementById("btn-reset");
+      const tbody = document.getElementById("offers-tbody");
+      const visibleCount = document.getElementById("visible-count");
+      const emptyState = document.getElementById("empty-state");
+      const sortableHeaders = document.querySelectorAll("#offers-table thead th.sortable");
+
+      let sortKey = "best_vp";
+      let sortDir = "asc";
+
+      function formatARS(value) {
+        if (value === null || value === undefined) return "—";
+        return "$" + Math.round(value).toLocaleString("es-AR");
+      }
+
+      function escapeHtml(text) {
+        if (text === null || text === undefined) return "";
+        return String(text)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function safeHref(url) {
+        if (!url) return "#";
+        try {
+          const parsed = new URL(String(url));
+          if (parsed.protocol === "http:" || parsed.protocol === "https:") {
+            return parsed.href;
+          }
+        } catch (err) {
+          return "#";
+        }
+        return "#";
+      }
+
+      function getFilteredAndSorted() {
+        const query = searchInput.value.trim().toLowerCase();
+        const brand = brandSelect.value;
+        const store = storeSelect.value;
+        const shipping = shippingSelect.value;
+        const onlyPreferred = preferredCheckbox.checked;
+        const includeDiscarded = discardedCheckbox.checked;
+
+        const filtered = allOffers.filter((item) => {
+          if (!includeDiscarded && !item.matches_filters) return false;
+          if (onlyPreferred && !item.is_preferred_brand) return false;
+          if (brand && item.brand !== brand) return false;
+          if (store && item.store_name !== store) return false;
+          if (shipping && item.shipping_status !== shipping) return false;
+          if (query) {
+            const haystack = [
+              item.canonical_sku,
+              item.brand,
+              item.title,
+              item.store_name,
+              item.best_option_label,
+              item.consumo_label,
+              item.energy_class || "",
+            ]
+              .join(" ")
+              .toLowerCase();
+            if (!haystack.includes(query)) return false;
+          }
+          return true;
+        });
+
+        filtered.sort((a, b) => {
+          const valA = a[sortKey];
+          const valB = b[sortKey];
+          const missingA = valA === null || valA === undefined;
+          const missingB = valB === null || valB === undefined;
+          if (missingA && missingB) return 0;
+          if (missingA) return 1;
+          if (missingB) return -1;
+
+          let cmp = 0;
+          if (typeof valA === "number" && typeof valB === "number") {
+            cmp = valA - valB;
+          } else {
+            cmp = String(valA).localeCompare(String(valB), "es");
+          }
+          return sortDir === "asc" ? cmp : -cmp;
+        });
+
+        return filtered;
+      }
+
+      function renderTable() {
+        const rows = getFilteredAndSorted();
+        visibleCount.textContent = "Mostrando " + rows.length + " de " + allOffers.length + " ofertas";
+
+        if (rows.length === 0) {
+          tbody.innerHTML = "";
+          emptyState.style.display = "block";
+          return;
+        }
+        emptyState.style.display = "none";
+
+        const html = rows
+          .map((item) => {
+            const rankLabel = item.rank !== null ? String(item.rank) : "—";
+            const brandBadge = item.is_preferred_brand
+              ? '<span class="badge badge-preferred">Preferida</span>'
+              : '<span class="badge badge-other">Otra</span>';
+            const statusBadge = item.matches_filters
+              ? ""
+              : '<div class="sub-text"><span class="badge badge-discarded">Descartada</span> ' +
+                escapeHtml(item.filter_reasons.join("; ")) +
+                "</div>";
+            const shipClass = "badge-ship-" + escapeHtml(item.shipping_status);
+            const shipText =
+              item.shipping_cost > 0
+                ? formatARS(item.shipping_cost)
+                : item.shipping_status === "free"
+                ? "Gratis"
+                : "$0";
+            const alertClass = "badge-alert-" + escapeHtml(item.alert_label);
+            const alertText = item.alert_label.replace(/_/g, " ");
+            const breakdownItems = (item.option_breakdown || [])
+              .map(
+                (opt) =>
+                  "<li><strong>" +
+                  escapeHtml(opt.label) +
+                  "</strong>: VP " +
+                  formatARS(opt.present_value) +
+                  " (Nominal " +
+                  formatARS(opt.nominal_total) +
+                  (opt.cashback_ars > 0 ? ", Reintegro " + formatARS(opt.cashback_ars) : "") +
+                  ")</li>"
+              )
+              .join("");
+
+            const consumoHtml =
+              escapeHtml(item.consumo_label) +
+              (item.energy_class
+                ? '<div class="sub-text">Clase ' + escapeHtml(item.energy_class) + "</div>"
+                : "");
+
+            return (
+              "<tr>" +
+              '<td class="num"><strong>' + escapeHtml(rankLabel) + "</strong></td>" +
+              '<td><span class="sku-code">' + escapeHtml(item.canonical_sku) + "</span></td>" +
+              "<td>" + escapeHtml(item.brand) + "<br>" + brandBadge + "</td>" +
+              '<td><a class="offer-link" href="' + escapeHtml(safeHref(item.url)) + '" target="_blank" rel="noopener noreferrer">' +
+              escapeHtml(item.title) +
+              "</a>" +
+              statusBadge +
+              '<details class="breakdown"><summary>Ver ' + (item.option_breakdown || []).length + ' opciones de pago</summary><ul>' +
+              breakdownItems +
+              "</ul></details></td>" +
+              "<td>" + escapeHtml(item.store_name) + "</td>" +
+              '<td class="num">' + escapeHtml(item.capacity_display) + "</td>" +
+              '<td class="num">' + consumoHtml + "</td>" +
+              '<td class="num">' + formatARS(item.cash_price) + "</td>" +
+              '<td class="num">' + shipText + '<br><span class="badge ' + shipClass + '">' + escapeHtml(item.shipping_status) + "</span></td>" +
+              '<td class="num"><strong>' + formatARS(item.best_vp) + "</strong></td>" +
+              "<td>" + escapeHtml(item.best_option_label) + "</td>" +
+              '<td class="num">' + item.savings_vs_cash_pct.toFixed(2) + "%</td>" +
+              '<td><span class="badge ' + alertClass + '">' + escapeHtml(alertText) + "</span></td>" +
+              "</tr>"
+            );
+          })
+          .join("");
+
+        tbody.innerHTML = html;
+      }
+
+      function updateSortIndicators() {
+        sortableHeaders.forEach((th) => {
+          const indicator = th.querySelector(".sort-indicator");
+          if (th.dataset.key === sortKey) {
+            indicator.textContent = sortDir === "asc" ? "▲" : "▼";
+          } else {
+            indicator.textContent = "";
+          }
+        });
+      }
+
+      sortableHeaders.forEach((th) => {
+        th.addEventListener("click", () => {
+          const key = th.dataset.key;
+          if (sortKey === key) {
+            sortDir = sortDir === "asc" ? "desc" : "asc";
+          } else {
+            sortKey = key;
+            sortDir = "asc";
+          }
+          updateSortIndicators();
+          renderTable();
+        });
+      });
+
+      [searchInput, brandSelect, storeSelect, shippingSelect, preferredCheckbox, discardedCheckbox].forEach((el) => {
+        el.addEventListener("input", renderTable);
+        el.addEventListener("change", renderTable);
+      });
+
+      resetButton.addEventListener("click", () => {
+        searchInput.value = "";
+        brandSelect.value = "";
+        storeSelect.value = "";
+        shippingSelect.value = "";
+        preferredCheckbox.checked = false;
+        discardedCheckbox.checked = false;
+        sortKey = "best_vp";
+        sortDir = "asc";
+        updateSortIndicators();
+        renderTable();
+      });
+
+      updateSortIndicators();
+      renderTable();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+default_cp: "1425"
+default_monthly_rate: 0.015
+preferred_brands:
+  - LG
+  - Samsung
+  - Electrolux
+  - Whirlpool
+  - BGH
+  - Drean
+
+profiles:
+  heladeras:
+    name: Heladeras
+    capacity_unit: L
+    nominal_min: 300.0
+    nominal_max: 340.0
+    tolerance_pct: 10.0
+    require_inverter: true
+    require_no_frost: true
+
+  lavasecarropas:
+    name: Lavasecarropas
+    capacity_unit: kg
+    nominal_min: 11.0
+    nominal_max: 13.0
+    tolerance_pct: 10.0
+    require_inverter: true
+    require_no_frost: false
